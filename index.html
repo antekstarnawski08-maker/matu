@@ -337,17 +337,17 @@ Polski: notatka syntetyzująca + szkielet rozprawki (lektury)`;
     { tag: 'synapsa-cke', re: /\b(synaps|ca2|repolaryz|toksyn|7\.3)\b/i }
   ];
 
-  // --- Utilities (Timezone-safe local dates & escaping) ---
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
-    '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-  }[m]));
+ // --- Utilities (Timezone-safe local dates & escaping) ---
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[m]));
 
-  function getLocalDateStr(date = new Date()) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
+function getLocalDateStr(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
   function shiftLocalDateStr(dateStr, deltaDays) {
     const [y, m, d] = dateStr.split('-').map(Number);
