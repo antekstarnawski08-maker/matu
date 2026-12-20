@@ -482,7 +482,7 @@
         { id: 'lt_apr_1', month: 'Kwiecień', weeks: 'Tydz. 1–4', title: 'Arkusze CKE BIO PR', mathTitle: 'Arkusze CKE MAT PP' }
       ];
       const STAGE_LABELS = { theory: 'Teoria', review: 'Powtórka', cke: 'Zadania CKE' };
-      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m]));
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const uid = p => `${p}_${Math.random().toString(36).slice(2, 8)}`;
       const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
