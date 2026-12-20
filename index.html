@@ -401,13 +401,32 @@
 
       function buildWeekTasks(id) {
         return {
-          mon: [{ id: uid('t'), text: 'Powtórka kl. I/III + start bloku', cat: 'BIO', mins: 45, done: false }, { id: uid('t'), text: 'Bieg', cat: 'SPORT', mins: 40, done: false }],
-          tue: [{ id: uid('t'), text: 'Start od Wt 22.12: układ nerwowy / synapsy (zadania CKE)', cat: 'BIO', mins: 60, done: false }, { id: uid('t'), text: 'Matma: pewniaki / równania (limit 30–45m)', cat: 'MAT', mins: 45, done: false }],
-          wed: [{ id: uid('t'), text: 'Genetyka: 5 zadań bez klucza + 10m CKE', cat: 'BIO', mins: 60, done: false }],
-          thu: [{ id: uid('t'), text: 'Korki BIO + basen', cat: 'SPORT', mins: 60, done: false }],
-          fri: [{ id: uid('t'), text: 'Zeszyt błędów CKE + powtórka', cat: 'BIO', mins: 45, done: false }],
-          sat: [{ id: uid('t'), text: 'Bitwa: arkusz/zadania BIO + MAT', cat: 'BIO', mins: 90, done: false }],
-          sun: [{ id: uid('t'), text: 'RESET mentalny', cat: 'RESET', mins: 0, done: false }]
+          mon: [
+            { id: uid('t'), text: 'Powtórka kl. I/III + start bloku', cat: 'BIO', mins: 45, done: false },
+            { id: uid('t'), text: 'Bieg', cat: 'SPORT', mins: 40, done: false }
+          ],
+          tue: [
+            { id: uid('t'), text: 'Start od Wt 22.12: układ nerwowy / synapsy (zadania CKE)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Matma: pewniaki / równania (limit 30–45m)', cat: 'MAT', mins: 45, done: false }
+          ],
+          wed: [
+            { id: uid('t'), text: 'Genetyka: 5 zadań bez klucza + 10m CKE', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Angielski: słownictwo i kolokacje maturalne', cat: 'ANG', mins: 20, done: false }
+          ],
+          thu: [
+            { id: uid('t'), text: 'Korki BIO + basen', cat: 'SPORT', mins: 60, done: false }
+          ],
+          fri: [
+            { id: uid('t'), text: 'Zeszyt błędów CKE + powtórka', cat: 'BIO', mins: 45, done: false },
+            { id: uid('t'), text: 'Angielski: listening / reading (krótki test)', cat: 'ANG', mins: 25, done: false }
+          ],
+          sat: [
+            { id: uid('t'), text: 'Bitwa: arkusz/zadania BIO + MAT', cat: 'BIO', mins: 90, done: false },
+            { id: uid('t'), text: 'Angielski: wypowiedź pisemna / powtórka zwrotów', cat: 'ANG', mins: 30, done: false }
+          ],
+          sun: [
+            { id: uid('t'), text: 'RESET mentalny', cat: 'RESET', mins: 0, done: false }
+          ]
         };
       }
 
@@ -523,4 +542,60 @@
 
         const keys = Array.from({length: state.habitRange}, (_,i) => dateKey(new Date(Date.now() - (state.habitRange-1-i)*86400000)));
         document.getElementById('habits-kpi-grid').innerHTML = `<div class="kpi-card"><span class="card-meta">Nawyki</span><div class="kpi-value">${state.habits.length}</div></div><div class="kpi-card"><span class="card-meta">Zakres</span><div class="kpi-value">${state.habitRange}d</div></div><div class="kpi-card"><span class="card-meta">Start</span><div class="kpi-value">Wt 22.12</div></div><div class="kpi-card"><span class="card-meta">RESET</span><div class="kpi-value">ON</div></div>`;
-        document.getElementById('habit-matrix-table').innerHTML = `<thead><tr><th>Nawyk</th>${keys.map(k=>`<th>${k.slice(5)}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h=>`<tr><td style="text-align:left">${esc(h.name)}</td>
+        document.getElementById('habit-matrix-table').innerHTML = `<thead><tr><th>Nawyk</th>${keys.map(k=>`<th>${k.slice(5)}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h=>`<tr><td style="text-align:left">${esc(h.name)}</td>${keys.map(k=>{const isSun=new Date(k).getDay()===0&&h.type==='study';if(isSun)return`<td><span class="habit-reset-badge">RESET</span></td>`;const on=Boolean(state.habitLogs[k]?.[h.id]);return`<td><button class="habit-cell-btn ${on?'done':''}" data-h="${h.id}|${k}">${on?'✓':''}</button></td>`;}).join('')}</tr>`).join('')}</tbody>`;
+
+        document.getElementById('exec-timer-display').textContent = fmt(timer.sec);
+        document.getElementById('exec-btn-toggle').textContent = timer.running ? '❚❚ Pauza' : '▶ Start';
+        document.getElementById('exec-drawer').classList.toggle('open', timer.open);
+        document.getElementById('exec-preset-grid').innerHTML = [15,25,30,45,60,90].map(m=>`<button class="btn-secondary" data-min="${m}">${m}m</button>`).join('');
+        document.getElementById('zdarte-slots-grid').innerHTML = state.zdarteSlots.map((on,i)=>`<button class="zdarte-slot ${on?'checked':''}" data-z="${i}">${on?'✓':' '} Zad ${i+1}</button>`).join('');
+      }
+
+      document.addEventListener('click', e => {
+        const tBtn = e.target.closest('.nav-tab'); if (tBtn) { state.activeTab = tBtn.dataset.tab; save(); return renderAll(); }
+        const mBtn = e.target.closest('[data-mode]'); if (mBtn) { state.mode = mBtn.dataset.mode; save(); return renderAll(); }
+        const wkBtn = e.target.closest('[data-wk]'); if (wkBtn) { state.activeRescueWeek = wkBtn.dataset.wk; save(); return renderAll(); }
+        const pdfBtn = e.target.closest('[data-pdf]'); if (pdfBtn) { state.pdfBacklog[pdfBtn.dataset.pdf] = !state.pdfBacklog[pdfBtn.dataset.pdf]; save(); return renderAll(); }
+        const mDay = e.target.closest('[data-mday]'); if (mDay) { state.mobileShowAllDays = false; state.mobileSelectedDay = mDay.dataset.mday; return renderAll(); }
+        if (e.target.closest('[data-mall]')) { state.mobileShowAllDays = !state.mobileShowAllDays; return renderAll(); }
+        const addBtn = e.target.closest('[data-add]'); if (addBtn) { const txt = prompt('Nowe zadanie:'); if (txt) { activeWeek()[addBtn.dataset.add].push({ id: uid('t'), text: txt, cat: 'BIO', mins: 30, done: false }); save(); renderAll(); } return; }
+        const act = e.target.closest('[data-act]');
+        if (act) {
+          const card = act.closest('.task-item'); const list = activeWeek()[card.dataset.day]; const i = list.findIndex(x => x.id === card.dataset.id);
+          if (act.dataset.act === 'toggle') list[i].done = !list[i].done;
+          if (act.dataset.act === 'del') list.splice(i, 1);
+          if (act.dataset.act === 'play') { clearInterval(timer.id); timer.running = true; timer.total = (list[i].mins||15)*60; timer.sec = timer.total; timer.meta = list[i]; timer.id = setInterval(()=>{ if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();document.getElementById('exec-alert-banner').classList.add('visible');} renderAll(); },1000); }
+          save(); return renderAll();
+        }
+        const td = e.target.closest('[data-tdone]'); if (td) { state.tutorQuestions[td.dataset.tdone].done = !state.tutorQuestions[td.dataset.tdone].done; save(); return renderAll(); }
+        const bio = e.target.closest('[data-bio]'); if (bio) { const [id,k]=bio.dataset.bio.split(':'); state.bioMap[id][k]=!state.bioMap[id][k]; save(); return renderAll(); }
+        const math = e.target.closest('[data-math]'); if (math) { const [id,k]=math.dataset.math.split(':'); state.mathMap[id][k]=!state.mathMap[id][k]; save(); return renderAll(); }
+        const lt = e.target.closest('[data-lt]'); if (lt) { state.activeLongTermId = lt.dataset.lt; state.mode='standard'; state.activeTab='week'; save(); return renderAll(); }
+        const hb = e.target.closest('[data-h]'); if (hb) { const [h,k]=hb.dataset.h.split('|'); state.habitLogs[k]=state.habitLogs[k]||{}; state.habitLogs[k][h]=!state.habitLogs[k][h]; save(); return renderAll(); }
+        const minBtn = e.target.closest('[data-min]'); if (minBtn) { clearInterval(timer.id); timer.running=false; timer.total=minBtn.dataset.min*60; timer.sec=timer.total; return renderAll(); }
+        const zBtn = e.target.closest('[data-z]'); if (zBtn) { const i=zBtn.dataset.z; state.zdarteSlots[i]=!state.zdarteSlots[i]; if(state.zdarteSlots.every(Boolean)){timer.total=10*60;timer.sec=600;timer.running=true;clearInterval(timer.id);timer.id=setInterval(()=>{if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();}renderAll();},1000);toast('5/5! Start 10m CKE');} save(); return renderAll(); }
+      });
+
+      document.getElementById('exec-btn-toggle').addEventListener('click', () => {
+        if (timer.running) { clearInterval(timer.id); timer.running = false; }
+        else { timer.running = true; timer.id = setInterval(()=>{ if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();document.getElementById('exec-alert-banner').classList.add('visible');} renderAll(); },1000); }
+        renderAll();
+      });
+      document.getElementById('exec-btn-reset').addEventListener('click', () => { clearInterval(timer.id); timer.running=false; timer.sec=timer.total; renderAll(); });
+      document.getElementById('exec-btn-expand').addEventListener('click', () => { timer.open=!timer.open; renderAll(); });
+      document.getElementById('exec-btn-sound-test').addEventListener('click', chime);
+      document.getElementById('exec-alert-dismiss').addEventListener('click', () => document.getElementById('exec-alert-banner').classList.remove('visible'));
+      document.getElementById('error-notebook-form').addEventListener('submit', e => { e.preventDefault(); state.errorNotebook.unshift({ id: uid('e'), topic: document.getElementById('err-topic-select').value, mistake: document.getElementById('err-mistake-input').value, cke: document.getElementById('err-cke-input').value, date: dateKey() }); document.getElementById('err-mistake-input').value=''; document.getElementById('err-cke-input').value=''; save(); renderAll(); });
+      document.getElementById('habit-add-form').addEventListener('submit', e => { e.preventDefault(); const n=document.getElementById('new-habit-name'); state.habits.push({ id: uid('h'), name: n.value.trim(), type: document.getElementById('new-habit-type').value }); n.value=''; save(); renderAll(); });
+      document.getElementById('btn-export-json').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='quiet-progress.json'; a.click(); });
+      document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('import-file-input').click());
+      document.getElementById('import-file-input').addEventListener('change', async e => { const f=e.target.files[0]; if(!f)return; state={...createDefault(),...JSON.parse(await f.text())}; save(); renderAll(); });
+      document.getElementById('btn-reset-data').addEventListener('click', () => document.getElementById('confirm-modal').classList.add('open'));
+      document.getElementById('modal-cancel-btn').addEventListener('click', () => document.getElementById('confirm-modal').classList.remove('open'));
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => { clearInterval(timer.id); localStorage.removeItem(STORAGE_KEY); state=createDefault(); document.getElementById('confirm-modal').classList.remove('open'); renderAll(); });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
