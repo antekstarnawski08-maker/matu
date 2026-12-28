@@ -181,7 +181,7 @@
           <div class="brand-logo" aria-hidden="true">⏱</div>
           <div>
             <div class="brand-title">Quiet Progress <span class="brand-badge">Biologia PR + Matma PP 2027</span></div>
-            <div class="brand-subtitle" id="header-date-label">Start od wtorku 22.12.2026 • Spokojna egzekucja</div>
+            <div class="brand-subtitle" id="header-date-label">Start od poniedziałku 28.12.2026 • Spokojna egzekucja</div>
           </div>
         </div>
         <div class="countdown-group">
@@ -371,7 +371,7 @@
         { id: 'dec_w1', label: 'Tydzień 1', dates: '01–06.12', title: 'Genetyka cz. 1 & Równania', main: 'BIO: Genetyka klasyczna cz. 1 + Hormonalny.', review: 'Kl. I (cukry, białka) + PDF kl. III co 2. zad.', math: 'Równania i nierówności.', pdf: 'Start grudzień' },
         { id: 'dec_w2', label: 'Tydzień 2', dates: '07–13.12', title: 'Sprzężenia & Funkcje cz. 1', main: 'BIO: Sprzężenia, zmienność, rozrodczy.', review: 'Kl. I (podziały, metabolizm).', math: 'Funkcje cz. 1.', pdf: 'Domknięcie fizjologii' },
         { id: 'dec_w3', label: 'Tydzień 3', dates: '14–20.12', title: 'Biotechnologia & Ciągi', main: 'BIO: Biotechnologia (PCR, GMO).', review: 'Kl. I → 100%, nerwowy PDF.', math: 'Funkcje cz. 2 + Ciągi.', pdf: 'Próg świąteczny' },
-        { id: 'dec_w4', label: 'Tydzień 4', dates: '21–31.12', title: 'Ewolucjonizm & Audyt (Start Wt 22.12)', main: 'BIO: Ewolucjonizm • 24–26.12 WOLNE.', review: 'Kl. III powtórki + Wielki Audyt 27–31.12.', math: 'Trygonometria + arkusz PP.', pdf: 'Stan na zero 31.12' }
+        { id: 'dec_w4', label: 'Tydzień 4', dates: '28.12–03.01', title: 'Ewolucjonizm & Audyt (Start Pn 28.12)', main: 'BIO: Ewolucjonizm • Przerwa świąteczna za nami.', review: 'Kl. III powtórki + Wielki Audyt do 31.12.', math: 'Trygonometria + arkusz PP.', pdf: 'Stan na zero 31.12' }
       ];
       const PDF_BACKLOG_META = [
         { id: 'pdf_krw', label: 'Krwionośny 11–36.5', linkedTopicId: 'c3_uklad_krazenia' },
@@ -489,30 +489,30 @@
       function buildWeekTasks() {
         return {
           mon: [
-            { id: uid('t'), text: 'Powtórka kl. I/III + start bloku', cat: 'BIO', mins: 45, done: false },
-            { id: uid('t'), text: 'Bieg', cat: 'SPORT', mins: 40, done: false }
-          ],
-          tue: [
-            { id: uid('t'), text: 'Start od Wt 22.12: układ nerwowy / synapsy (zadania CKE)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Start od Pn 28.12: układ nerwowy / synapsy (zadania CKE)', cat: 'BIO', mins: 60, done: false },
             { id: uid('t'), text: 'Matma: pewniaki / równania (limit 30–45m)', cat: 'MAT', mins: 45, done: false }
           ],
-          wed: [
+          tue: [
             { id: uid('t'), text: 'Genetyka: 5 zadań bez klucza + 10m CKE', cat: 'BIO', mins: 60, done: false },
             { id: uid('t'), text: 'Angielski: słownictwo i kolokacje maturalne', cat: 'ANG', mins: 20, done: false }
           ],
-          thu: [
+          wed: [
             { id: uid('t'), text: 'Korki BIO + basen', cat: 'SPORT', mins: 60, done: false }
           ],
-          fri: [
+          thu: [
             { id: uid('t'), text: 'Zeszyt błędów CKE + powtórka', cat: 'BIO', mins: 45, done: false },
             { id: uid('t'), text: 'Angielski: listening / reading (krótki test)', cat: 'ANG', mins: 25, done: false }
           ],
-          sat: [
+          fri: [
             { id: uid('t'), text: 'Bitwa: arkusz/zadania BIO + MAT', cat: 'BIO', mins: 90, done: false },
             { id: uid('t'), text: 'Angielski: wypowiedź pisemna / powtórka zwrotów', cat: 'ANG', mins: 30, done: false }
           ],
-          sun: [
+          sat: [
             { id: uid('t'), text: 'RESET mentalny', cat: 'RESET', mins: 0, done: false }
+          ],
+          sun: [
+            { id: uid('t'), text: 'Powtórka kl. I/III + start bloku', cat: 'BIO', mins: 45, done: false },
+            { id: uid('t'), text: 'Bieg', cat: 'SPORT', mins: 40, done: false }
           ]
         };
       }
@@ -524,7 +524,7 @@
         const mathMap = {}; MATH_GROUPS.forEach(g => g.topics.forEach(t => { mathMap[t.id] = { theory: false, review: false, cke: false }; }));
         return {
           activeTab: 'week', mode: 'rescue', activeRescueWeek: 'dec_w4', activeLongTermId: 'lt_jan_1',
-          mobileSelectedDay: 'tue', mobileShowAllDays: false, rescueWeeks, standardWeeks,
+          mobileSelectedDay: 'mon', mobileShowAllDays: false, rescueWeeks, standardWeeks,
           pdfBacklog: { pdf_krw: false, pdf_odp: false, pdf_mocz: false, pdf_odd: false },
           tutorQuestions: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
           errorNotebook: [], errorFilter: 'ALL', bioMap, mapFilter: 'all', mapSearch: '',
@@ -600,7 +600,7 @@
 
         const meta = RESCUE_WEEKS.find(w => w.id === state.activeRescueWeek) || RESCUE_WEEKS[3];
         document.getElementById('week-context-panel').innerHTML = state.mode === 'rescue'
-          ? `<div class="mode-banner rescue"><span><strong>Tryb Ratunkowy</strong> — start od wtorku 22.12, stan na zero 31.12.</span><div class="week-pills">${RESCUE_WEEKS.map(w=>`<button class="week-pill ${w.id===state.activeRescueWeek?'active':''}" data-wk="${w.id}"><span style="font-size:0.7rem;color:var(--text-muted)">${w.dates}</span><span style="font-weight:700">${esc(w.title)}</span></button>`).join('')}</div></div><div class="week-scope-box"><div class="scope-item"><span class="scope-item-label">Biologia</span><p>${esc(meta.main)}</p></div><div class="scope-item"><span class="scope-item-label">Matematyka</span><p>${esc(meta.math)}</p></div></div>`
+          ? `<div class="mode-banner rescue"><span><strong>Tryb Ratunkowy</strong> — start od poniedziałku 28.12, stan na zero 31.12.</span><div class="week-pills">${RESCUE_WEEKS.map(w=>`<button class="week-pill ${w.id===state.activeRescueWeek?'active':''}" data-wk="${w.id}"><span style="font-size:0.7rem;color:var(--text-muted)">${w.dates}</span><span style="font-weight:700">${esc(w.title)}</span></button>`).join('')}</div></div><div class="week-scope-box"><div class="scope-item"><span class="scope-item-label">Biologia</span><p>${esc(meta.main)}</p></div><div class="scope-item"><span class="scope-item-label">Matematyka</span><p>${esc(meta.math)}</p></div></div>`
           : `<div class="mode-banner standard"><span><strong>Tryb Standardowy</strong> — wolny weekend.</span></div>`;
 
         document.getElementById('mobile-day-bar').innerHTML = WEEKDAYS.map(d => `<button class="mobile-day-btn ${!state.mobileShowAllDays&&state.mobileSelectedDay===d.id?'active':''}" data-mday="${d.id}">${d.short}</button>`).join('') + `<button class="mobile-day-btn ${state.mobileShowAllDays?'active':''}" data-mall="1">7D</button>`;
@@ -608,8 +608,8 @@
         document.getElementById('planner-grid').classList.toggle('show-all-days', state.mobileShowAllDays);
         document.getElementById('planner-grid').innerHTML = WEEKDAYS.map(d => {
           const list = wk[d.id] || [];
-          return `<article class="day-col ${d.id==='tue'?'is-today':''} ${state.mobileSelectedDay===d.id?'mobile-active':''}">
-            <div class="day-header"><span style="font-weight:800;color:${d.color}">${d.short}</span>${d.id==='tue'?'<span class="today-pill">Start 22.12</span>':''}</div>
+          return `<article class="day-col ${d.id==='mon'?'is-today':''} ${state.mobileSelectedDay===d.id?'mobile-active':''}">
+            <div class="day-header"><span style="font-weight:800;color:${d.color}">${d.short}</span>${d.id==='mon'?'<span class="today-pill">Start 28.12</span>':''}</div>
             <div class="tasks-list">${list.map(t=>`<div class="task-item ${t.done?'done':''}" data-day="${d.id}" data-id="${t.id}"><div class="task-top"><button class="task-checkbox" data-act="toggle">${t.done?'✓':''}</button><div class="task-text">${esc(t.text)}</div></div><div class="task-bottom"><span class="tag tag-${t.cat}">${t.cat}</span><div class="row"><span class="task-mins tabular">${t.mins}m</span><button class="task-btn play" data-act="play">▶</button><button class="task-btn" data-act="del">×</button></div></div></div>`).join('')}</div>
             <button class="add-task-trigger" data-add="${d.id}">+ Dodaj zadanie</button>
           </article>`;
@@ -628,7 +628,7 @@
         document.getElementById('math-plan-grid').innerHTML = LONG_TERM_PLAN.map(lt => `<div class="lt-block"><strong>${esc(lt.month)}</strong><span>${esc(lt.mathTitle)}</span></div>`).join('');
 
         const keys = Array.from({length: state.habitRange}, (_,i) => dateKey(new Date(Date.now() - (state.habitRange-1-i)*86400000)));
-        document.getElementById('habits-kpi-grid').innerHTML = `<div class="kpi-card"><span class="card-meta">Nawyki</span><div class="kpi-value">${state.habits.length}</div></div><div class="kpi-card"><span class="card-meta">Zakres</span><div class="kpi-value">${state.habitRange}d</div></div><div class="kpi-card"><span class="card-meta">Start</span><div class="kpi-value">Wt 22.12</div></div><div class="kpi-card"><span class="card-meta">RESET</span><div class="kpi-value">ON</div></div>`;
+        document.getElementById('habits-kpi-grid').innerHTML = `<div class="kpi-card"><span class="card-meta">Nawyki</span><div class="kpi-value">${state.habits.length}</div></div><div class="kpi-card"><span class="card-meta">Zakres</span><div class="kpi-value">${state.habitRange}d</div></div><div class="kpi-card"><span class="card-meta">Start</span><div class="kpi-value">Pn 28.12</div></div><div class="kpi-card"><span class="card-meta">RESET</span><div class="kpi-value">ON</div></div>`;
         document.getElementById('habit-matrix-table').innerHTML = `<thead><tr><th>Nawyk</th>${keys.map(k=>`<th>${k.slice(5)}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h=>`<tr><td style="text-align:left">${esc(h.name)}</td>${keys.map(k=>{const isSun=new Date(k).getDay()===0&&h.type==='study';if(isSun)return`<td><span class="habit-reset-badge">RESET</span></td>`;const on=Boolean(state.habitLogs[k]?.[h.id]);return`<td><button class="habit-cell-btn ${on?'done':''}" data-h="${h.id}|${k}">${on?'✓':''}</button></td>`;}).join('')}</tr>`).join('')}</tbody>`;
 
         document.getElementById('exec-timer-display').textContent = fmt(timer.sec);
