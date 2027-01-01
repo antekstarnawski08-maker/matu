@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Progress 4.1 — Terminarz Maturalny (Biologia PR + Matma PP)</title>
+  <title>Quiet Progress 4.2 — Terminarz Maturalny (Biologia PR + Matma PP)</title>
   <style>
     :root {
       --bg-base: #0B0E14;
@@ -441,7 +441,7 @@
         <div class="brand-group">
           <div class="brand-logo" aria-hidden="true">⚡</div>
           <div>
-            <div class="brand-title">Quiet Progress 4.1 <span class="brand-badge">Biologia PR + Matma PP</span></div>
+            <div class="brand-title">Quiet Progress 4.2 <span class="brand-badge">Biologia PR + Matma PP</span></div>
             <div class="brand-subtitle" id="header-today-label">Ładowanie daty...</div>
           </div>
         </div>
@@ -752,7 +752,7 @@
       'use strict';
 
       // Nowy klucz v4_1 gwarantuje wczytanie odtworzonych danych zaszytych w kodzie!
-      const STORAGE_KEY = 'qp_matura_v4_1';
+      const STORAGE_KEY = 'qp_matura_v4_2';
 
       const WEEKDAYS = [
         { id: 'mon', jsDay: 1, short: 'PON', label: 'Poniedziałek', color: '#8B5CF6', fixed: [], capacity: 'full' },
@@ -1015,27 +1015,40 @@
       function buildDefaultWeekTasks() {
         return {
           mon: [
-            { id: uid('t'), text: 'Biologia PR: Genetyka klasyczna / sprzężenia (blok główny)', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Matematyka PP: Liczby rzeczywiste / równania (twardy limit)', cat: 'MAT', mins: 30, done: false }
+            { id: uid('t'), text: 'BIO: Blok główny — Genetyka klasyczna / sprzężenia (zadania CKE)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'MAT: Pewniaki PP — liczby rzeczywiste / równania (twardy limit)', cat: 'MAT', mins: 35, done: false },
+            { id: uid('t'), text: 'BIO: Zeszyt błędów CKE — powtórka 3 wpisów + 1 nowa pułapka', cat: 'BIO', mins: 15, done: false },
+            { id: uid('t'), text: 'Siłownia #1 (trening siłowy)', cat: 'SPORT', mins: 60, done: false }
           ],
           tue: [
-            { id: uid('t'), text: 'Biologia PR: 5 zadań Zdarte Płyty + 10m klucz CKE', cat: 'BIO', mins: 35, done: false }
+            { id: uid('t'), text: 'BIO: Zdarte Płyty — 5 zadań bez klucza + 10m analiza CKE', cat: 'BIO', mins: 40, done: false },
+            { id: uid('t'), text: 'POL: Szybkie przygotowanie przed korkami (lektura / plan rozprawki)', cat: 'POL', mins: 20, done: false },
+            { id: uid('t'), text: 'Bieg długi dystans #1 (baza tlenowa pod AWF)', cat: 'SPORT', mins: 45, done: false }
           ],
           wed: [
-            { id: uid('t'), text: 'Matematyka PP: seria pewniaków z zaległego działu', cat: 'MAT', mins: 30, done: false }
+            { id: uid('t'), text: 'MAT: Zaległy dział PP — seria zadań (funkcje / układy / planimetria)', cat: 'MAT', mins: 40, done: false },
+            { id: uid('t'), text: 'BIO: Krótka powtórka z Klasy I/III (teoria na głos + 2 zadania)', cat: 'BIO', mins: 25, done: false },
+            { id: uid('t'), text: 'ANG: Słownictwo i kolokacje przed korkami (18:00)', cat: 'ANG', mins: 15, done: false },
+            { id: uid('t'), text: 'Siłownia #2 (trening siłowy)', cat: 'SPORT', mins: 60, done: false }
           ],
           thu: [
-            { id: uid('t'), text: 'Biologia PR: Zeszyt błędów + 1 zaległy PDF z Klasy III (co 2. zad.)', cat: 'BIO', mins: 35, done: false }
+            { id: uid('t'), text: 'BIO: Zaległy PDF z Klasy III (tryb co 2. zadania) + klucz CKE', cat: 'BIO', mins: 45, done: false },
+            { id: uid('t'), text: 'MAT: Krótka seria zadań zamkniętych (utrzymanie rytmu)', cat: 'MAT', mins: 30, done: false },
+            { id: uid('t'), text: 'BIO: Zeszyt błędów CKE — szybki przegląd pułapek z tygodnia', cat: 'BIO', mins: 15, done: false }
           ],
           fri: [
-            { id: uid('t'), text: 'Biologia PR: Wejście w Zmienność organizmów (mutacje + CKE)', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Matematyka PP: Funkcje / zaległy dział', cat: 'MAT', mins: 45, done: false }
+            { id: uid('t'), text: 'BIO: Nowy dział — Zmienność organizmów (mutacje + zadania otwarte)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'MAT: Nadrabianie zaległego działu + zadania otwarte', cat: 'MAT', mins: 45, done: false },
+            { id: uid('t'), text: 'Sprint / interwały (prędkość pod 1 km AWF)', cat: 'SPORT', mins: 35, done: false }
           ],
           sat: [
-            { id: uid('t'), text: 'Opcjonalnie: Kartka 3 pytań na niedzielne korki BIO (15m) lub RESET', cat: 'RESET', mins: 15, done: false }
+            { id: uid('t'), text: 'Bieg długi dystans #2 (wybieganie)', cat: 'SPORT', mins: 45, done: false },
+            { id: uid('t'), text: 'BIO: Kartka 3 pytań na niedzielne korki (9:00)', cat: 'BIO', mins: 15, done: false },
+            { id: uid('t'), text: 'Wolne popołudnie — RESET bez wyrzutów sumienia', cat: 'RESET', mins: 0, done: false }
           ],
           sun: [
-            { id: uid('t'), text: 'Po korkach BIO (9:00): 15m na Zeszyt błędów i wolna niedziela', cat: 'RESET', mins: 15, done: false }
+            { id: uid('t'), text: 'BIO: Po korkach (9:00) — uporządkowanie notatek + 2 wpisy do Zeszytu błędów', cat: 'BIO', mins: 20, done: false },
+            { id: uid('t'), text: 'Pełny RESET mentalny przed poniedziałkiem', cat: 'RESET', mins: 0, done: false }
           ]
         };
       }
@@ -1050,7 +1063,7 @@
         const mathMap = {};
         MATH_GROUPS.forEach(g => g.topics.forEach(t => { mathMap[t.id] = { theory: false, review: false, cke: false }; }));
         return {
-          version: 4.1,
+          version: 4.2,
           activeTab: 'week',
           shieldMode: true,
           selectedEnergy: 'medium',
@@ -1825,7 +1838,7 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `quiet-progress-v4-1-${dateKey()}.json`;
+        a.download = `quiet-progress-v4-2-${dateKey()}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
         toast('Pobrano kopię zapasową JSON');
