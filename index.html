@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Progress 4.0 — Biologia PR + Matematyka PP (2027)</title>
+  <title>Quiet Progress 4.1 — Terminarz Maturalny (Biologia PR + Matma PP)</title>
   <style>
     :root {
       --bg-base: #0B0E14;
@@ -210,7 +210,6 @@
       background: var(--bg-input); border: 1px solid rgba(139, 92, 246, 0.28);
       border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
     }
-    .today-block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .today-block-title { font-size: 1.02rem; font-weight: 800; color: #fff; }
     .today-block-desc { font-size: 0.85rem; color: var(--text-secondary); }
     .today-alert {
@@ -314,6 +313,13 @@
     .stage-btn.on-cke { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #A7F3D0; }
 
     /* Week & Sport View */
+    .week-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-mini {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-mini-val { font-size: 1.35rem; font-weight: 800; color: #fff; }
     .sport-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .sport-box {
       background: var(--bg-input); border: 1px solid var(--border-subtle);
@@ -418,7 +424,7 @@
     }
 
     @media (max-width: 1080px) {
-      .today-layout, .classes-grid, .exec-drawer { grid-template-columns: 1fr; }
+      .today-layout, .classes-grid, .exec-drawer, .week-kpi-grid { grid-template-columns: 1fr; }
       .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sport-grid, .pdf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -435,7 +441,7 @@
         <div class="brand-group">
           <div class="brand-logo" aria-hidden="true">⚡</div>
           <div>
-            <div class="brand-title">Quiet Progress 4.0 <span class="brand-badge">Biologia PR + Matma PP</span></div>
+            <div class="brand-title">Quiet Progress 4.1 <span class="brand-badge">Biologia PR + Matma PP</span></div>
             <div class="brand-subtitle" id="header-today-label">Ładowanie daty...</div>
           </div>
         </div>
@@ -459,10 +465,10 @@
 
       <div class="header-bottom">
         <nav class="nav-tabs" aria-label="Nawigacja główna">
-          <button class="nav-tab active" data-tab="today">1 Okno na dziś &amp; Błędy</button>
+          <button class="nav-tab active" data-tab="week">Terminarz &amp; Sport</button>
+          <button class="nav-tab" data-tab="today">1 Okno na dziś &amp; Błędy</button>
           <button class="nav-tab" data-tab="bio">Mapa Biologii (40)</button>
           <button class="nav-tab" data-tab="math">Mapa Matematyki (12)</button>
-          <button class="nav-tab" data-tab="week">Tydzień &amp; Sport</button>
         </nav>
 
         <div class="row">
@@ -470,21 +476,78 @@
           <button class="icon-btn" id="btn-sync-modal">⇄ Szybki Transfer</button>
           <button class="icon-btn" id="btn-export-json">Eksport JSON</button>
           <button class="icon-btn" id="btn-import-json">Import JSON</button>
-          <button class="icon-btn danger" id="btn-reset-data">Reset</button>
+          <button class="icon-btn danger" id="btn-reset-data">Reset do bazy</button>
           <input type="file" id="import-file-input" accept="application/json,.json" hidden />
         </div>
       </div>
     </header>
 
-    <!-- VIEW 1: 1 OKNO NA DZIŚ & ZESZYT BŁĘDÓW -->
-    <main id="view-today" class="view-section active">
+    <!-- VIEW 1: TERMINARZ & SPORT -->
+    <main id="view-week" class="view-section active">
+      <section class="week-kpi-grid">
+        <div class="kpi-mini">
+          <span class="card-meta">Postęp tygodnia</span>
+          <div class="kpi-mini-val tabular" id="week-kpi-tasks">0 / 0 zadań</div>
+          <span class="card-meta tabular" id="week-kpi-mins">0 / 0 min</span>
+        </div>
+        <div class="kpi-mini">
+          <span class="card-meta">Sport pod AWF (tydzień)</span>
+          <div class="kpi-mini-val tabular" id="week-kpi-sport" style="color:var(--amber);">0 / 6</div>
+          <span class="card-meta">1x basen • 2x bieg długi • 1x sprint • 2x siłka</span>
+        </div>
+        <div class="kpi-mini">
+          <span class="card-meta">Zeszyt błędów &amp; Mapy</span>
+          <div class="kpi-mini-val tabular" id="week-kpi-errors" style="color:var(--emerald);">7 wpisów CKE</div>
+          <span class="card-meta" id="week-kpi-bio">Baza Klasy I i III odtworzona</span>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Terminarz tygodnia (aktualny grafik od stycznia 2027)</h2>
+            <span class="card-meta">Stałe zajęcia przypięte na górze dni. Kliknij ▶ przy zadaniu, żeby uruchomić stoper.</span>
+          </div>
+          <button class="btn-secondary" id="btn-reset-week-checks">Odznacz zadania na nowy tydzień</button>
+        </div>
+        <div class="planner-grid" id="planner-grid"></div>
+      </section>
+
+      <section class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Licznik sportu w tygodniu (pod AWF)</h2>
+            <span class="card-meta">Klikaj kafelki po ukończonym treningu.</span>
+          </div>
+          <div class="row">
+            <span class="tabular" id="sport-total-badge" style="font-weight:800;color:var(--amber);">0 / 6</span>
+            <button class="btn-secondary" id="btn-reset-sport">Nowy tydzień sportowy</button>
+          </div>
+        </div>
+        <div class="sport-grid" id="sport-grid-container"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Zaległe PDF-y (Klasa III — Anatomia)</h2>
+            <span class="card-meta">Kliknij po domknięciu arkusza (tryb co 2. zadania).</span>
+          </div>
+          <span class="tabular card-meta" id="pdf-summary-label">0 / 4</span>
+        </div>
+        <div class="pdf-chips" id="pdf-chips-container"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: 1 OKNO NA DZIŚ & ZESZYT BŁĘDÓW -->
+    <main id="view-today" class="view-section">
       <div class="today-layout">
         <div class="stack">
           <section class="card">
             <div class="card-header">
               <div>
                 <h2 class="card-title">1 Okno na dziś — dopasuj blok do energii</h2>
-                <span class="card-meta">Bez sztywnych dat i poczucia winy. Wybierz energię i odpal 1 konkretny blok.</span>
+                <span class="card-meta">Wybierz aktualny poziom energii, a strona dobierze 1 blok pod dzisiejszy grafik.</span>
               </div>
               <select class="select-field" id="today-day-select" style="width:auto;min-width:140px;" aria-label="Wybierz dzień tygodnia"></select>
             </div>
@@ -523,13 +586,13 @@
         <section class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Zeszyt błędów CKE (Centrum)</h2>
-              <span class="card-meta">Każda seria zadań kończy się min. 1 wpisem pułapki.</span>
+              <h2 class="card-title">Zeszyt błędów CKE (Odtworzony z notatnika)</h2>
+              <span class="card-meta">Wpisane w kod Twoje realne pułapki z poprzednich sesji + formularz na nowe.</span>
             </div>
             <span class="card-meta tabular" id="error-count-badge">0 wpisów</span>
           </div>
 
-          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:700;">Kliknij tag pułapki (ze źródeł):</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:700;">Kliknij tag pułapki:</div>
           <div class="trap-chips" id="trap-chips-container"></div>
           <div class="trap-hint-box" id="trap-hint-box"></div>
 
@@ -562,12 +625,12 @@
       </div>
     </main>
 
-    <!-- VIEW 2: MAPA BIOLOGII (40 TEMATÓW) -->
+    <!-- VIEW 3: MAPA BIOLOGII (40 TEMATÓW) -->
     <main id="view-bio" class="view-section">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Mapa Biologii PR — Klasy I–IV (40 tematów)</h2>
+            <h2 class="card-title">Mapa Biologii PR — Klasy I–IV (40 tematów, uzupełniona baza)</h2>
             <span class="card-meta" id="bio-map-summary"></span>
           </div>
           <span class="tabular" id="bio-map-pct" style="color:var(--emerald);font-weight:800;"></span>
@@ -585,7 +648,7 @@
       <section class="classes-grid" id="biology-classes-grid"></section>
     </main>
 
-    <!-- VIEW 3: MAPA MATEMATYKI (12 DZIAŁÓW) -->
+    <!-- VIEW 4: MAPA MATEMATYKI (12 DZIAŁÓW) -->
     <main id="view-math" class="view-section">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
@@ -607,45 +670,6 @@
       </div>
       <section class="classes-grid" id="math-classes-grid"></section>
     </main>
-
-    <!-- VIEW 4: TYDZIEŃ & SPORT -->
-    <main id="view-week" class="view-section">
-      <section class="card" style="margin-bottom:16px;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Licznik sportu w tygodniu (pod AWF)</h2>
-            <span class="card-meta">Cel tygodniowy: 1x basen, 2x bieg długi, 1x sprint, 2x siłownia.</span>
-          </div>
-          <div class="row">
-            <span class="tabular" id="sport-total-badge" style="font-weight:800;color:var(--amber);">0 / 6</span>
-            <button class="btn-secondary" id="btn-reset-sport">Nowy tydzień sportowy</button>
-          </div>
-        </div>
-        <div class="sport-grid" id="sport-grid-container"></div>
-      </section>
-
-      <section class="card" style="margin-bottom:16px;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Zaległe PDF-y (Klasa III — Anatomia)</h2>
-            <span class="card-meta">Kliknij po domknięciu arkusza (tryb co 2. zadania).</span>
-          </div>
-          <span class="tabular card-meta" id="pdf-summary-label">0 / 4</span>
-        </div>
-        <div class="pdf-chips" id="pdf-chips-container"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Plan tygodnia (Twój aktualny grafik od stycznia 2027)</h2>
-            <span class="card-meta">Stałe zajęcia są przypięte na górze dni. Zadania możesz dowolnie dodawać i uruchamiać stoperem.</span>
-          </div>
-          <button class="btn-secondary" id="btn-reset-week-checks">Odznacz zadania na nowy tydzień</button>
-        </div>
-        <div class="planner-grid" id="planner-grid"></div>
-      </section>
-    </main>
   </div>
 
   <!-- BOTTOM EXECUTION DOCK -->
@@ -663,7 +687,7 @@
           <div class="exec-timer-readout tabular" id="exec-timer-display">45:00</div>
           <div style="min-width:0;">
             <div style="font-size:0.68rem;text-transform:uppercase;color:var(--violet);font-weight:800;" id="exec-mode-label">Rygor Budzika</div>
-            <div style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="exec-active-task-label">Wybierz preset lub uruchom blok z „1 Okna na dziś”</div>
+            <div style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="exec-active-task-label">Wybierz preset lub uruchom ▶ przy zadaniu</div>
           </div>
         </div>
         <div class="row">
@@ -696,7 +720,7 @@
   <div class="modal-backdrop" id="sync-modal">
     <div class="modal-box">
       <h3>⇄ Szybki Transfer (Telefon ↔ Laptop)</h3>
-      <p class="card-meta">Skopiuj kod stanu na jednym urządzeniu, wyślij sobie (np. Messenger / Notatki) i wklej na drugim urządzeniu.</p>
+      <p class="card-meta">Skopiuj kod stanu na jednym urządzeniu, wyślij sobie (np. Messenger / Notatki) i wklej na drugim.</p>
       <div class="row">
         <button class="btn-primary" id="btn-copy-sync-code">Kopiuj mój kod stanu</button>
         <span class="card-meta" id="sync-copy-status"></span>
@@ -712,11 +736,11 @@
   <!-- MODAL: RESET -->
   <div class="modal-backdrop" id="confirm-modal">
     <div class="modal-box">
-      <h3>Bezpieczny reset danych</h3>
-      <p class="card-meta">Wyzeruje wszystkie postępy w Quiet Progress 4.0 (mapy, Zeszyt błędów, pytania i sport). Przed resetem warto kliknąć „Eksport JSON”.</p>
+      <h3>Przywróć stan bazowy (z odtworzonymi danymi)</h3>
+      <p class="card-meta">Przywróci początkowy stan zapisany w kodzie (uzupełnioną Mapę Biologii, 7 wpisów w Zeszycie błędów CKE i aktualny terminarz). Jeśli chcesz zachować późniejsze zmiany, kliknij najpierw „Eksport JSON”.</p>
       <div class="row" style="justify-content:flex-end;">
         <button class="btn-secondary" id="modal-cancel-btn">Anuluj</button>
-        <button class="btn-danger" id="modal-confirm-btn">Tak, zresetuj wszystko</button>
+        <button class="btn-danger" id="modal-confirm-btn">Tak, przywróć bazę</button>
       </div>
     </div>
   </div>
@@ -727,8 +751,8 @@
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'qp_matura_v4';
-      const LEGACY_KEY = 'qp_matura_bio_v3';
+      // Nowy klucz v4_1 gwarantuje wczytanie odtworzonych danych zaszytych w kodzie!
+      const STORAGE_KEY = 'qp_matura_v4_1';
 
       const WEEKDAYS = [
         { id: 'mon', jsDay: 1, short: 'PON', label: 'Poniedziałek', color: '#8B5CF6', fixed: [], capacity: 'full' },
@@ -852,6 +876,113 @@
         }
       ];
 
+      // ODTWORZONY STAN BAZOWY NA PODSTAWIE TWOICH ŹRÓDEŁ Z NOTATNIKA
+      const PREFILLED_BIO_MAP = {
+        // Klasa I: baza przerobiona (komórka, podziały, enzymy, metabolizm z zadaniami; białka i cukry po powtórce)
+        c1_chemizm:      { theory: true,  review: false, cke: false },
+        c1_cukry:        { theory: true,  review: true,  cke: false },
+        c1_bialka:       { theory: true,  review: true,  cke: false },
+        c1_tluszcze:     { theory: true,  review: false, cke: false },
+        c1_kwasy:        { theory: true,  review: false, cke: false },
+        c1_komorka:      { theory: true,  review: false, cke: true  },
+        c1_podzialy:     { theory: true,  review: false, cke: true  },
+        c1_metab_wstep:  { theory: true,  review: false, cke: false },
+        c1_enzymy:       { theory: true,  review: false, cke: true  },
+        c1_fotosynteza:  { theory: true,  review: false, cke: true  },
+        c1_oddychanie:   { theory: true,  review: false, cke: true  },
+        c1_inne_metab:   { theory: false, review: false, cke: false },
+        // Klasa III: anatomia przerobiona, 4 układy czekają na domknięcie PDF-ów, nerwowy po poprawce
+        c3_tkanki:              { theory: true,  review: false, cke: true  },
+        c3_powlokowy:           { theory: true,  review: false, cke: true  },
+        c3_szkieletowy:         { theory: true,  review: false, cke: true  },
+        c3_miesniowy:           { theory: true,  review: false, cke: true  },
+        c3_pokarmowy:           { theory: true,  review: false, cke: true  },
+        c3_uklad_oddechowy:     { theory: true,  review: false, cke: false },
+        c3_uklad_krazenia:      { theory: true,  review: false, cke: false },
+        c3_uklad_odpornosciowy: { theory: true,  review: false, cke: false },
+        c3_uklad_moczowy:       { theory: true,  review: false, cke: false },
+        c3_nerwowy:             { theory: true,  review: true,  cke: true  },
+        c3_hormonalny:          { theory: true,  review: false, cke: false },
+        c3_rozrodczy:           { theory: false, review: false, cke: false },
+        // Klasa IV: genetyka w toku
+        c4_gen_mol:      { theory: true,  review: true,  cke: false },
+        c4_gen_kl1:      { theory: true,  review: false, cke: false },
+        c4_gen_kl2:      { theory: true,  review: false, cke: false }
+      };
+
+      const PREFILLED_ERRORS = [
+        {
+          id: 'err_seed_1',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'kierunek_53',
+          mistake: "Pomylenie roli telomerazy (nadzorowanie/rogowacenie zamiast wydłużania telomerów), brak powiązania skracania DNA z brakiem końca 3' po wycięciu startera RNA, faza G1 zamiast S oraz odczyt nici 3'→5' zamiast 5'→3'.",
+          cke: "Replikacja zachodzi w fazie S; polimeraza DNA działa tylko 5'→3' (wymaga wolnego końca 3' → luka po starterze RNA na końcu nici opóźnionej). Telomeraza odbudowuje telomery w komórkach stale dzielących się mitotycznie (np. warstwa rozrodcza naskórka).",
+          reps: 1,
+          date: '2026-11-24'
+        },
+        {
+          id: 'err_seed_2',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'kod_tabela',
+          mistake: 'Mylenie jednoznaczności z degeneracją kodu genetycznego oraz brak podawania konkretnych kodonów i aminokwasów z tabeli w poleceniach typu „Na podstawie tabeli...”.',
+          cke: 'Trójkowy = 3 nukleotydy → 1 aminokwas; jednoznaczny = 1 kodon wyznacza zawsze 1 konkretny aminokwas (np. AUG = Met); zdegenerowany = 1 aminokwas kodowany przez kilka kodonów (chroni przed mutacjami punktowymi — mutacja cicha).',
+          reps: 1,
+          date: '2026-11-24'
+        },
+        {
+          id: 'err_seed_3',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'kod_tabela',
+          mistake: 'Utożsamienie kodu genetycznego z materiałem genetycznym / DNA (stwierdzenie, że plemniki mają „fragmenty kodu genetycznego”).',
+          cke: 'Kod genetyczny to uniwersalna reguła (słownik) przyporządkowania kodonów do aminokwasów — mutacje zmieniają sekwencję nukleotydów w DNA (informacji genetycznej), a nie sam kod genetyczny.',
+          reps: 0,
+          date: '2026-11-24'
+        },
+        {
+          id: 'err_seed_4',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'lancuch_cke',
+          mistake: 'Przypisanie wyginania nici promotorowi zamiast białku TBP oraz brak pełnego łańcucha przyczynowo-skutkowego dla stabilności termicznej par GC vs AT/AU.',
+          cke: 'A–T (lub A–U) = 2 wiązania wodorowe, G–C = 3 wiązania wodorowe → więcej par G–C to więcej wiązań wodorowych → potrzeba więcej energii do rozdzielenia nici → wyższa temperatura denaturacji / stabilność termiczna.',
+          reps: 1,
+          date: '2026-11-21'
+        },
+        {
+          id: 'err_seed_5',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'translacja_splicing',
+          mistake: "Podanie kodonu AUG zamiast antykodonu tRNA (5' CAU 3'), wskazanie transkrypcji zamiast translacji jako etapu użycia kodu genetycznego oraz błąd z liczbą reszt fosforanowych przy aminoacylacji tRNA.",
+          cke: "Antykodon tRNA dla Met (5' AUG 3') to 5' CAU 3' (komplementarny i antyrównoległy). Podczas aminoacylacji ATP hydrolizuje do AMP + pirofosforan (odłączają się 2 reszty fosforanowe). Kod genetyczny jest wykorzystywany w translacji.",
+          reps: 0,
+          date: '2026-11-28'
+        },
+        {
+          id: 'err_seed_6',
+          subject: 'BIO',
+          topic: 'genetyka molekularna',
+          tag: 'translacja_splicing',
+          mistake: 'Niepewność w miejscach rybosomu (A, P, E), przypisywanie splicingu prokariontom oraz napisanie, że acetylacja histonów „zwiększa kondensację” chromatyny.',
+          cke: "Rybosom: P (start met-tRNA i wiązanie peptydowe), A (kolejne aa-tRNA), E (wyjście); ruch 5'→3'. Prokarionty nie mają intronów ani splicingu. Acetylacja histonów znosi ładunek (+) → słabsze wiązanie z DNA → rozluźnienie chromatyny → dostęp polimerazy RNA.",
+          reps: 0,
+          date: '2026-12-05'
+        },
+        {
+          id: 'err_seed_7',
+          subject: 'BIO',
+          topic: 'genetyka klasyczna cz. 1 (Mendel, AB0)',
+          tag: 'genotyp_gameta',
+          mistake: 'Wpisywanie pojedynczych gamet (ab, BR) zamiast pełnych genotypów diploidalnych rodziców (aabb, BbRr, bbrr) oraz mieszanie liter symboli w jednej krzyżówce.',
+          cke: 'Zawsze zapisuj pełne diploidalne genotypy rodziców (np. BbRr × bbrr), trzymaj się dokładnie legendy z polecenia, a w grupach krwi AB0 używaj poprawnych zapisów alleli: I^A, I^B, i.',
+          reps: 0,
+          date: '2026-12-12'
+        }
+      ];
+
       const PDF_BACKLOG_META = [
         { id: 'pdf_krw', label: 'Krwionośny 11–36.5' },
         { id: 'pdf_odp', label: 'Odpornościowy 11–24' },
@@ -884,21 +1015,21 @@
       function buildDefaultWeekTasks() {
         return {
           mon: [
-            { id: uid('t'), text: 'Biologia PR: główny blok (nowy temat / zadania CKE)', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Matematyka PP: pewniaki (twardy limit)', cat: 'MAT', mins: 30, done: false }
+            { id: uid('t'), text: 'Biologia PR: Genetyka klasyczna / sprzężenia (blok główny)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Matematyka PP: Liczby rzeczywiste / równania (twardy limit)', cat: 'MAT', mins: 30, done: false }
           ],
           tue: [
-            { id: uid('t'), text: 'Biologia PR: 5 zadań Zdarte Płyty + 10m klucz', cat: 'BIO', mins: 35, done: false }
+            { id: uid('t'), text: 'Biologia PR: 5 zadań Zdarte Płyty + 10m klucz CKE', cat: 'BIO', mins: 35, done: false }
           ],
           wed: [
-            { id: uid('t'), text: 'Matematyka PP: seria zadań z zaległego działu', cat: 'MAT', mins: 30, done: false }
+            { id: uid('t'), text: 'Matematyka PP: seria pewniaków z zaległego działu', cat: 'MAT', mins: 30, done: false }
           ],
           thu: [
-            { id: uid('t'), text: 'Biologia PR: Zeszyt błędów + krótka powtórka', cat: 'BIO', mins: 30, done: false }
+            { id: uid('t'), text: 'Biologia PR: Zeszyt błędów + 1 zaległy PDF z Klasy III (co 2. zad.)', cat: 'BIO', mins: 35, done: false }
           ],
           fri: [
-            { id: uid('t'), text: 'Biologia PR: głębszy blok zadaniowy / arkusz', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Matematyka PP: nadrabianie działu', cat: 'MAT', mins: 45, done: false }
+            { id: uid('t'), text: 'Biologia PR: Wejście w Zmienność organizmów (mutacje + CKE)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Matematyka PP: Funkcje / zaległy dział', cat: 'MAT', mins: 45, done: false }
           ],
           sat: [
             { id: uid('t'), text: 'Opcjonalnie: Kartka 3 pytań na niedzielne korki BIO (15m) lub RESET', cat: 'RESET', mins: 15, done: false }
@@ -911,12 +1042,16 @@
 
       function createDefaultState() {
         const bioMap = {};
-        BIOLOGY_CLASSES.forEach(c => c.topics.forEach(t => { bioMap[t.id] = { theory: false, review: false, cke: false }; }));
+        BIOLOGY_CLASSES.forEach(c => c.topics.forEach(t => {
+          bioMap[t.id] = PREFILLED_BIO_MAP[t.id]
+            ? { ...PREFILLED_BIO_MAP[t.id] }
+            : { theory: false, review: false, cke: false };
+        }));
         const mathMap = {};
         MATH_GROUPS.forEach(g => g.topics.forEach(t => { mathMap[t.id] = { theory: false, review: false, cke: false }; }));
         return {
-          version: 4,
-          activeTab: 'today',
+          version: 4.1,
+          activeTab: 'week',
           shieldMode: true,
           selectedEnergy: 'medium',
           selectedDayId: getTodayDayId(),
@@ -924,8 +1059,12 @@
           weekTasks: buildDefaultWeekTasks(),
           sportLogs: { swim: [false], run_long: [false, false], sprint: [false], gym: [false, false] },
           pdfBacklog: { pdf_krw: false, pdf_odp: false, pdf_mocz: false, pdf_odd: false },
-          tutorQuestions: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
-          errorNotebook: [],
+          tutorQuestions: [
+            { text: 'Genetyka klasyczna (zad. 62–73): sprzężenia z płcią i mapowanie — jak najszybciej liczyć odległość w cM?', done: false },
+            { text: 'Układ rozrodczy + Zmienność organizmów: na co najbardziej zwraca uwagę klucz CKE?', done: false },
+            { text: '', done: false }
+          ],
+          errorNotebook: PREFILLED_ERRORS.map(e => ({ ...e })),
           errFilterSubj: 'ALL',
           errFilterTag: 'ALL',
           errSearch: '',
@@ -944,7 +1083,6 @@
         if (!raw || typeof raw !== 'object') return def;
         const out = { ...def, ...raw };
 
-        // Deep merge maps so no topic is ever missing
         out.bioMap = { ...def.bioMap };
         if (raw.bioMap && typeof raw.bioMap === 'object') {
           Object.keys(def.bioMap).forEach(k => {
@@ -960,7 +1098,7 @@
         out.pdfBacklog = { ...def.pdfBacklog, ...(raw.pdfBacklog || {}) };
         out.sportLogs = { ...def.sportLogs, ...(raw.sportLogs || {}) };
         if (!Array.isArray(out.tutorQuestions) || out.tutorQuestions.length !== 3) out.tutorQuestions = def.tutorQuestions;
-        if (!Array.isArray(out.errorNotebook)) out.errorNotebook = [];
+        if (!Array.isArray(out.errorNotebook)) out.errorNotebook = def.errorNotebook;
         out.errorNotebook = out.errorNotebook.map(e => ({
           id: e.id || uid('e'),
           subject: e.subject || 'BIO',
@@ -980,24 +1118,12 @@
 
       function loadState() {
         try {
-          const savedV4 = localStorage.getItem(STORAGE_KEY);
-          if (savedV4) return normalizeState(JSON.parse(savedV4));
-          const legacy = localStorage.getItem(LEGACY_KEY);
-          if (legacy) {
-            const parsedLegacy = JSON.parse(legacy);
-            const migrated = normalizeState({
-              bioMap: parsedLegacy.bioMap,
-              mathMap: parsedLegacy.mathMap,
-              pdfBacklog: parsedLegacy.pdfBacklog,
-              tutorQuestions: parsedLegacy.tutorQuestions,
-              errorNotebook: parsedLegacy.errorNotebook,
-              zdarteSlots: parsedLegacy.zdarteSlots
-            });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-            return migrated;
-          }
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return normalizeState(JSON.parse(saved));
         } catch {}
-        return createDefaultState();
+        const fresh = createDefaultState();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch {}
+        return fresh;
       }
 
       let state = loadState();
@@ -1012,7 +1138,7 @@
       };
 
       // Timer (Rygor Budzika)
-      let timer = { sec: 45 * 60, total: 45 * 60, running: false, id: null, label: 'Wybierz preset lub uruchom blok z „1 Okna na dziś”', mode: 'Rygor Budzika', taskRef: null, open: false };
+      let timer = { sec: 45 * 60, total: 45 * 60, running: false, id: null, label: 'Wybierz preset lub uruchom ▶ przy zadaniu', mode: 'Rygor Budzika', taskRef: null, open: false };
       const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
       function chime() {
@@ -1073,7 +1199,6 @@
         document.getElementById('exec-drawer').classList.toggle('open', timer.open);
       }
 
-      // Energy logic for "1 okno na dziś"
       function getEnergyRecommendation(dayId, energy) {
         const day = WEEKDAYS.find(w => w.id === dayId) || WEEKDAYS[0];
         const fixedNote = day.fixed.length
@@ -1140,7 +1265,6 @@
           };
         }
 
-        // High energy
         if (day.id === 'sat' || day.id === 'sun') {
           return {
             title: 'Masz wysoką energię w weekend — nie spal się na poniedziałek',
@@ -1155,7 +1279,7 @@
         if (day.capacity === 'busy') {
           return {
             title: 'Wysoka energia, ale masz stałe zajęcia — blok 45 min',
-            desc: 'Dziś masz stały punkt w grafiku, więc zamiast 75-minutowego maratonu zrób jeden bardzo konkretny blok 45 min i zakończ wpisem do Zeszytu błędów.',
+            desc: 'Dziś masz stały punkt w grafiku, więc zamiast 75-minutowego maratonu zrób jeden konkretny blok 45 min i zakończ wpisem do Zeszytu błędów.',
             note: fixedNote,
             actions: [
               { label: '▶ BIO 45m: Nowy temat / CKE', mins: 45, mode: 'Biologia PR • Wysoka energia', style: 'btn-emerald' },
@@ -1199,19 +1323,94 @@
 
         document.getElementById('cd-matura').textContent = `${daysToMatura} dni`;
         document.getElementById('header-today-label').textContent =
-          `${realTodayObj.label}, ${now.toLocaleDateString('pl-PL', { day: '2-digit', month: 'long', year: 'numeric' })} • Spokojna egzekucja bez sztywnych dat`;
+          `${realTodayObj.label}, ${now.toLocaleDateString('pl-PL', { day: '2-digit', month: 'long', year: 'numeric' })} • Dane z notatnika wbudowane w kod`;
         document.getElementById('header-today-schedule').textContent = realTodayObj.fixed.length
           ? realTodayObj.fixed.map(f => `${f.time} ${f.text}`).join(' • ')
           : 'Brak stałych korków — czyste okno';
 
-        // Tabs & Shield
         document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
         document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${state.activeTab}`));
         const shieldBtn = document.getElementById('btn-shield-toggle');
         shieldBtn.classList.toggle('shield-on', state.shieldMode);
         shieldBtn.textContent = state.shieldMode ? '🛡 Tarcza (%): WŁ' : '🛡 Tarcza (%): WYŁ';
 
-        // VIEW 1: 1 OKNO NA DZIŚ
+        // VIEW 1: TERMINARZ & SPORT
+        let wTotal = 0, wDone = 0, wMins = 0, wDoneMins = 0;
+        WEEKDAYS.forEach(d => {
+          (state.weekTasks[d.id] || []).forEach(t => {
+            wTotal++;
+            wMins += Number(t.mins) || 0;
+            if (t.done) { wDone++; wDoneMins += Number(t.mins) || 0; }
+          });
+        });
+        document.getElementById('week-kpi-tasks').textContent = `${wDone} / ${wTotal} zadań`;
+        document.getElementById('week-kpi-mins').textContent = `${wDoneMins} / ${wMins} min`;
+
+        let sportDone = 0;
+        document.getElementById('sport-grid-container').innerHTML = SPORT_META.map(s => {
+          const arr = state.sportLogs[s.id] || Array(s.target).fill(false);
+          const cnt = arr.filter(Boolean).length;
+          sportDone += cnt;
+          return `
+            <div class="sport-box">
+              <div class="row between">
+                <strong style="font-size:0.83rem;">${esc(s.label)}</strong>
+                <span class="tabular card-meta">${cnt}/${s.target}</span>
+              </div>
+              <div class="sport-slots">
+                ${arr.map((on, idx) => `<button class="sport-slot-btn ${on ? 'done' : ''}" data-sport="${s.id}:${idx}">${on ? '✓ ' : ''}${s.slotLabel}${s.target > 1 ? ' ' + (idx + 1) : ''}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('sport-total-badge').textContent = `${sportDone} / 6`;
+        document.getElementById('week-kpi-sport').textContent = `${sportDone} / 6`;
+
+        const bioStarted = Object.values(state.bioMap).filter(st => st.theory || st.review || st.cke).length;
+        document.getElementById('week-kpi-errors').textContent = `${state.errorNotebook.length} wpisów CKE`;
+        document.getElementById('week-kpi-bio').textContent = `Biologia: ${bioStarted}/40 tematów ruszonych lub domkniętych`;
+
+        const pdfDone = PDF_BACKLOG_META.filter(p => state.pdfBacklog[p.id]).length;
+        document.getElementById('pdf-summary-label').textContent = `${pdfDone} / 4 domknięte`;
+        document.getElementById('pdf-chips-container').innerHTML = PDF_BACKLOG_META.map(p => `
+          <button class="pdf-chip ${state.pdfBacklog[p.id] ? 'done' : ''}" data-pdf="${p.id}">
+            ${state.pdfBacklog[p.id] ? '✓ ' : '○ '}${esc(p.label)}
+          </button>
+        `).join('');
+
+        document.getElementById('planner-grid').innerHTML = WEEKDAYS.map(d => {
+          const list = state.weekTasks[d.id] || [];
+          const isToday = d.id === realTodayObj.id;
+          return `
+            <article class="day-col ${isToday ? 'is-today' : ''}">
+              <div class="day-header">
+                <span style="font-weight:800;color:${d.color};font-size:0.85rem;">${d.short}</span>
+                ${isToday ? '<span class="tag tag-ANG">DZIŚ</span>' : `<span class="card-meta" style="font-size:0.7rem;">${d.label}</span>`}
+              </div>
+              ${d.fixed.map(f => `<div class="fixed-event"><span>${esc(f.text)}</span><span class="tag tag-${f.cat}">${esc(f.time)}</span></div>`).join('')}
+              <div class="stack" style="gap:7px;">
+                ${list.map(t => `
+                  <div class="task-item ${t.done ? 'done' : ''}" data-day="${d.id}" data-tid="${t.id}">
+                    <div class="row" style="align-items:flex-start;flex-wrap:nowrap;">
+                      <button class="check-box ${t.done ? 'checked' : ''}" data-tact="toggle">${t.done ? '✓' : ''}</button>
+                      <div class="task-text">${esc(t.text)}</div>
+                    </div>
+                    <div class="row between">
+                      <span class="tag tag-${t.cat}">${t.cat} • ${t.mins}m</span>
+                      <div class="row" style="gap:4px;">
+                        <button class="task-btn play" data-tact="play" title="Uruchom stoper">▶</button>
+                        <button class="task-btn" data-tact="del" title="Usuń zadanie">×</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="add-task-trigger" data-add-day="${d.id}">+ Dodaj zadanie</button>
+            </article>
+          `;
+        }).join('');
+
+        // VIEW 2: 1 OKNO NA DZIŚ & BŁĘDY
         const daySelect = document.getElementById('today-day-select');
         daySelect.innerHTML = WEEKDAYS.map(w => `<option value="${w.id}" ${w.id === state.selectedDayId ? 'selected' : ''}>${w.label}${w.id === realTodayObj.id ? ' (Dziś)' : ''}</option>`).join('');
 
@@ -1221,9 +1420,7 @@
 
         const rec = getEnergyRecommendation(state.selectedDayId, state.selectedEnergy);
         document.getElementById('today-block-container').innerHTML = `
-          <div class="today-block-head">
-            <div class="today-block-title">${esc(rec.title)}</div>
-          </div>
+          <div class="today-block-title">${esc(rec.title)}</div>
           <p class="today-block-desc">${esc(rec.desc)}</p>
           <div class="today-alert">${esc(rec.note)}</div>
           <div class="row">
@@ -1238,7 +1435,6 @@
           });
         });
 
-        // Tutor card (Sunday 9:00)
         document.getElementById('tutor-slots-container').innerHTML = state.tutorQuestions.map((q, i) => `
           <div class="tutor-slot ${q.done ? 'done' : ''}">
             <span class="tutor-num">${i + 1}</span>
@@ -1247,7 +1443,6 @@
           </div>
         `).join('');
 
-        // Zeszyt błędów CKE
         document.getElementById('trap-chips-container').innerHTML = TRAP_TAGS.map(t => `
           <button type="button" class="trap-chip ${state.selectedTrapTag === t.id ? 'active' : ''}" data-trap="${t.id}">${esc(t.label)}</button>
         `).join('');
@@ -1300,99 +1495,22 @@
                 </div>
               `;
             }).join('')
-          : `<div class="card-meta" style="text-align:center;padding:18px 8px;">Brak wpisów dla obecnego filtra. Dodaj pierwszą pułapkę CKE wyżej.</div>`;
+          : `<div class="card-meta" style="text-align:center;padding:18px 8px;">Brak wpisów dla obecnego filtra.</div>`;
 
-        // VIEW 2: MAPA BIOLOGII
+        // VIEW 3 & 4: MAPS
         renderSubjectMap({
-          groups: BIOLOGY_CLASSES,
-          mapObj: state.bioMap,
-          filter: state.bioFilter,
-          search: state.bioSearch,
-          gridId: 'biology-classes-grid',
-          summaryId: 'bio-map-summary',
-          pctId: 'bio-map-pct',
-          barWrapId: 'bio-map-bar-wrap',
-          barId: 'bio-map-bar',
-          dataAttr: 'data-bio',
-          filterAttr: 'data-bio-filter'
+          groups: BIOLOGY_CLASSES, mapObj: state.bioMap, filter: state.bioFilter, search: state.bioSearch,
+          gridId: 'biology-classes-grid', summaryId: 'bio-map-summary', pctId: 'bio-map-pct',
+          barWrapId: 'bio-map-bar-wrap', barId: 'bio-map-bar', dataAttr: 'data-bio', filterAttr: 'data-bio-filter'
         });
         document.getElementById('bio-search-input').value = state.bioSearch;
 
-        // VIEW 3: MAPA MATEMATYKI
         renderSubjectMap({
-          groups: MATH_GROUPS,
-          mapObj: state.mathMap,
-          filter: state.mathFilter,
-          search: state.mathSearch,
-          gridId: 'math-classes-grid',
-          summaryId: 'math-map-summary',
-          pctId: 'math-map-pct',
-          barWrapId: 'math-map-bar-wrap',
-          barId: 'math-map-bar',
-          dataAttr: 'data-math',
-          filterAttr: 'data-math-filter'
+          groups: MATH_GROUPS, mapObj: state.mathMap, filter: state.mathFilter, search: state.mathSearch,
+          gridId: 'math-classes-grid', summaryId: 'math-map-summary', pctId: 'math-map-pct',
+          barWrapId: 'math-map-bar-wrap', barId: 'math-map-bar', dataAttr: 'data-math', filterAttr: 'data-math-filter'
         });
         document.getElementById('math-search-input').value = state.mathSearch;
-
-        // VIEW 4: SPORT, PDF-Y & TYDZIEŃ
-        let sportDone = 0;
-        document.getElementById('sport-grid-container').innerHTML = SPORT_META.map(s => {
-          const arr = state.sportLogs[s.id] || Array(s.target).fill(false);
-          const cnt = arr.filter(Boolean).length;
-          sportDone += cnt;
-          return `
-            <div class="sport-box">
-              <div class="row between">
-                <strong style="font-size:0.83rem;">${esc(s.label)}</strong>
-                <span class="tabular card-meta">${cnt}/${s.target}</span>
-              </div>
-              <div class="sport-slots">
-                ${arr.map((on, idx) => `<button class="sport-slot-btn ${on ? 'done' : ''}" data-sport="${s.id}:${idx}">${on ? '✓ ' : ''}${s.slotLabel}${s.target > 1 ? ' ' + (idx + 1) : ''}</button>`).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
-        document.getElementById('sport-total-badge').textContent = `${sportDone} / 6`;
-
-        const pdfDone = PDF_BACKLOG_META.filter(p => state.pdfBacklog[p.id]).length;
-        document.getElementById('pdf-summary-label').textContent = `${pdfDone} / 4 domknięte`;
-        document.getElementById('pdf-chips-container').innerHTML = PDF_BACKLOG_META.map(p => `
-          <button class="pdf-chip ${state.pdfBacklog[p.id] ? 'done' : ''}" data-pdf="${p.id}">
-            ${state.pdfBacklog[p.id] ? '✓ ' : '○ '}${esc(p.label)}
-          </button>
-        `).join('');
-
-        document.getElementById('planner-grid').innerHTML = WEEKDAYS.map(d => {
-          const list = state.weekTasks[d.id] || [];
-          const isToday = d.id === realTodayObj.id;
-          return `
-            <article class="day-col ${isToday ? 'is-today' : ''}">
-              <div class="day-header">
-                <span style="font-weight:800;color:${d.color};font-size:0.85rem;">${d.short}</span>
-                ${isToday ? '<span class="tag tag-ANG">DZIŚ</span>' : `<span class="card-meta" style="font-size:0.7rem;">${d.label}</span>`}
-              </div>
-              ${d.fixed.map(f => `<div class="fixed-event"><span>${esc(f.text)}</span><span class="tag tag-${f.cat}">${esc(f.time)}</span></div>`).join('')}
-              <div class="stack" style="gap:7px;">
-                ${list.map(t => `
-                  <div class="task-item ${t.done ? 'done' : ''}" data-day="${d.id}" data-tid="${t.id}">
-                    <div class="row" style="align-items:flex-start;flex-wrap:nowrap;">
-                      <button class="check-box ${t.done ? 'checked' : ''}" data-tact="toggle">${t.done ? '✓' : ''}</button>
-                      <div class="task-text">${esc(t.text)}</div>
-                    </div>
-                    <div class="row between">
-                      <span class="tag tag-${t.cat}">${t.cat} • ${t.mins}m</span>
-                      <div class="row" style="gap:4px;">
-                        <button class="task-btn play" data-tact="play" title="Uruchom stoper">▶</button>
-                        <button class="task-btn" data-tact="del" title="Usuń zadanie">×</button>
-                      </div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-              <button class="add-task-trigger" data-add-day="${d.id}">+ Dodaj zadanie</button>
-            </article>
-          `;
-        }).join('');
 
         // Bottom Dock
         document.getElementById('exec-preset-grid').innerHTML = PRESETS.map((p, idx) =>
@@ -1600,7 +1718,6 @@
         }
       });
 
-      // Live input listeners
       document.addEventListener('input', e => {
         const tInput = e.target.closest('[data-tidx]');
         if (tInput) {
@@ -1672,7 +1789,6 @@
         toast('Zadania tygodniowe odznaczone na nowy tydzień');
       });
 
-      // Timer controls
       document.getElementById('exec-btn-toggle').addEventListener('click', () => {
         if (timer.running) { stopTimerInterval(); renderTimerOnly(); }
         else { if (timer.sec <= 0) timer.sec = timer.total; resumeTimer(); }
@@ -1705,12 +1821,11 @@
         toast('Nowa seria Zdartych Płyt (0/5)');
       });
 
-      // Export / Import JSON
       document.getElementById('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `quiet-progress-v4-${dateKey()}.json`;
+        a.download = `quiet-progress-v4-1-${dateKey()}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
         toast('Pobrano kopię zapasową JSON');
@@ -1732,7 +1847,6 @@
         }
       });
 
-      // Quick Transfer (Base64 UTF-8 safe)
       const encodeState = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
       const decodeState = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
 
@@ -1767,7 +1881,6 @@
         }
       });
 
-      // Reset modal + Escape support
       document.getElementById('btn-reset-data').addEventListener('click', () => document.getElementById('confirm-modal').classList.add('open'));
       document.getElementById('modal-cancel-btn').addEventListener('click', () => document.getElementById('confirm-modal').classList.remove('open'));
       document.getElementById('modal-confirm-btn').addEventListener('click', () => {
@@ -1777,7 +1890,7 @@
         save();
         document.getElementById('confirm-modal').classList.remove('open');
         renderAll();
-        toast('Dane zostały wyzerowane');
+        toast('Przywrócono bazowy stan z odtworzonymi danymi');
       });
 
       document.addEventListener('keydown', e => {
@@ -1787,7 +1900,6 @@
         }
       });
 
-      // Init
       populateErrorTopics();
       renderAll();
     })();
