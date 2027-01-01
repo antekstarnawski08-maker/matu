@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Progress — Operacja Matura 3.0 (Biologia PR)</title>
+  <title>Quiet Progress 4.0 — Biologia PR + Matematyka PP (2027)</title>
   <style>
     :root {
       --bg-base: #0B0E14;
       --bg-card: #121824;
-      --bg-card-elevated: #161E2E;
+      --bg-card-elevated: #172033;
       --bg-input: #0E131D;
-      --border-subtle: rgba(255, 255, 255, 0.07);
-      --border-hover: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
       --text-primary: #F1F5F9;
       --text-secondary: #94A3B8;
       --text-muted: #64748B;
@@ -20,156 +20,411 @@
       --emerald: #10B981;
       --amber: #F59E0B;
       --rose: #F43F5E;
-      --tag-bio-bg: rgba(16, 185, 129, 0.14); --tag-bio-fg: #34D399;
-      --tag-mat-bg: rgba(139, 92, 246, 0.15); --tag-mat-fg: #A78BFA;
+      --tag-bio-bg: rgba(16, 185, 129, 0.15); --tag-bio-fg: #34D399;
+      --tag-mat-bg: rgba(139, 92, 246, 0.16); --tag-mat-fg: #A78BFA;
       --tag-pol-bg: rgba(244, 63, 94, 0.14); --tag-pol-fg: #FB7185;
       --tag-ang-bg: rgba(6, 182, 212, 0.15); --tag-ang-fg: #22D3EE;
       --tag-sport-bg: rgba(245, 158, 11, 0.15); --tag-sport-fg: #FBBF24;
       --tag-reset-bg: rgba(148, 163, 184, 0.14); --tag-reset-fg: #CBD5E1;
-      --radius-card: 14px; --radius-md: 10px; --radius-pill: 999px;
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
-      --shadow-bar: 0 -10px 40px rgba(0, 0, 0, 0.55);
+      --radius-card: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.34);
+      --shadow-bar: 0 -10px 40px rgba(0, 0, 0, 0.6);
       --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { color-scheme: dark; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-base); color: var(--text-primary); line-height: 1.5; }
+    html {
+      color-scheme: dark;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
     body {
-      background: radial-gradient(900px 500px at 8% -10%, rgba(139, 92, 246, 0.08), transparent 60%), radial-gradient(800px 450px at 92% -5%, rgba(6, 182, 212, 0.07), transparent 60%), var(--bg-base);
-      min-height: 100vh; padding-bottom: 112px; overflow-x: hidden;
+      background:
+        radial-gradient(900px 500px at 8% -10%, rgba(139, 92, 246, 0.08), transparent 60%),
+        radial-gradient(800px 450px at 92% -5%, rgba(6, 182, 212, 0.07), transparent 60%),
+        var(--bg-base);
+      min-height: 100vh;
+      padding-bottom: 118px;
+      overflow-x: hidden;
     }
     .tabular { font-variant-numeric: tabular-nums; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: transparent; transition: var(--transition); }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-    .app-shell { max-width: 1560px; margin: 0 auto; padding: 18px 20px 32px; }
-    .app-header { background: rgba(18, 24, 36, 0.9); backdrop-filter: blur(14px); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 16px 20px; margin-bottom: 18px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 14px; }
-    .header-top, .header-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .app-shell { max-width: 1520px; margin: 0 auto; padding: 18px 20px 32px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+
+    /* Header */
+    .app-header {
+      background: rgba(18, 24, 36, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-top, .header-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
     .header-bottom { padding-top: 12px; border-top: 1px solid var(--border-subtle); }
     .brand-group { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.25)); border: 1px solid rgba(139, 92, 246, 0.35); display: grid; place-items: center; }
-    .brand-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand-badge { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(16, 185, 129, 0.14); color: var(--tag-bio-fg); }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.25));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      display: grid; place-items: center; font-size: 1.15rem;
+    }
+    .brand-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-badge {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      padding: 2px 8px; border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.14); color: var(--tag-bio-fg);
+    }
     .brand-subtitle { font-size: 0.8rem; color: var(--text-secondary); }
-    .countdown-group, .header-controls, .data-actions, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .countdown-pill { display: flex; align-items: center; gap: 10px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 7px 12px; }
-    .countdown-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .countdown-dot.zero { background: var(--amber); }
+
+    .countdown-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 7px 12px;
+    }
+    .countdown-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .countdown-dot.matura { background: var(--emerald); }
-    .countdown-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; display: block; }
-    .countdown-value { font-size: 0.92rem; font-weight: 700; }
-    .nav-tabs, .mode-switcher { display: inline-flex; gap: 4px; background: var(--bg-input); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
-    .nav-tab, .mode-btn { padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
-    .nav-tab.active { background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(6, 182, 212, 0.18)); color: #fff; border: 1px solid rgba(139, 92, 246, 0.35); }
-    .mode-btn.active.rescue { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
-    .mode-btn.active.standard { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
-    .icon-btn, .btn-secondary { height: 34px; padding: 0 11px; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .icon-btn:hover, .btn-secondary:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-card-elevated); }
-    .icon-btn.danger:hover { border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; background: rgba(244, 63, 94, 0.1); }
-    .btn-primary { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; font-weight: 600; font-size: 0.82rem; padding: 8px 14px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px; }
-    .card, .analytics-card, .class-card, .kpi-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 16px; box-shadow: var(--shadow-card); }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .card-title { font-size: 0.88rem; font-weight: 700; }
-    .card-meta { font-size: 0.76rem; color: var(--text-secondary); }
+    .countdown-dot.schedule { background: var(--cyan); }
+    .countdown-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; display: block; }
+    .countdown-value { font-size: 0.9rem; font-weight: 700; }
+
+    .nav-tabs, .pill-switcher {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--bg-input); padding: 4px;
+      border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+    }
+    .nav-tab, .pill-btn {
+      padding: 7px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      color: var(--text-secondary); white-space: nowrap;
+    }
+    .nav-tab:hover, .pill-btn:hover { color: var(--text-primary); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(6, 182, 212, 0.2));
+      color: #fff; border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+    .pill-btn.active {
+      background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .icon-btn, .btn-secondary {
+      height: 34px; padding: 0 11px; border-radius: 8px;
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-size: 0.78rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .icon-btn:hover, .btn-secondary:hover {
+      border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-card-elevated);
+    }
+    .icon-btn.shield-on {
+      border-color: rgba(16, 185, 129, 0.45); color: #6EE7B7; background: rgba(16, 185, 129, 0.12);
+    }
+    .icon-btn.danger:hover {
+      border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; background: rgba(244, 63, 94, 0.1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      color: #fff; font-weight: 700; font-size: 0.82rem;
+      padding: 8px 14px; border-radius: 9px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7; font-weight: 700; font-size: 0.8rem;
+      padding: 8px 13px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-violet {
+      background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #DDD6FE; font-weight: 700; font-size: 0.8rem;
+      padding: 8px 13px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(244, 63, 94, 0.55);
+      color: #FECDD3; padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card); padding: 18px; box-shadow: var(--shadow-card);
+    }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 0.95rem; font-weight: 800; }
+    .card-meta { font-size: 0.78rem; color: var(--text-secondary); }
     .view-section { display: none; }
     .view-section.active { display: block; animation: fadeIn 180ms ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .tag { font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); text-transform: uppercase; }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 9px; padding: 9px 12px; font-size: 0.84rem; color: var(--text-primary);
+    }
+    .textarea-field { resize: vertical; min-height: 68px; }
+
+    /* Tags */
+    .tag {
+      font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+      border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.02em;
+    }
     .tag-BIO { background: var(--tag-bio-bg); color: var(--tag-bio-fg); }
     .tag-MAT { background: var(--tag-mat-bg); color: var(--tag-mat-fg); }
     .tag-POL { background: var(--tag-pol-bg); color: var(--tag-pol-fg); }
     .tag-ANG { background: var(--tag-ang-bg); color: var(--tag-ang-fg); }
     .tag-SPORT { background: var(--tag-sport-bg); color: var(--tag-sport-fg); }
     .tag-RESET { background: var(--tag-reset-bg); color: var(--tag-reset-fg); }
-    .input-field, .select-field { width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 8px 11px; font-size: 0.84rem; color: var(--text-primary); }
-    .analytics-grid { display: grid; grid-template-columns: 1.25fr 0.95fr 1.2fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .analytics-label { font-size: 0.74rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 10px; }
-    .week-ring-wrap { display: flex; align-items: center; gap: 16px; margin: auto 0; }
-    .week-ring-big { font-size: 1.55rem; font-weight: 800; }
-    .progress-track, .sport-bar { width: 100%; height: 7px; background: rgba(255,255,255,0.06); border-radius: var(--radius-pill); overflow: hidden; margin-bottom: 8px; }
-    .progress-fill, .sport-bar-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald)); transition: width 300ms ease; }
-    .pdf-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .pdf-chip { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-subtle); font-size: 0.74rem; color: var(--text-secondary); text-align: left; }
-    .pdf-chip.done { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.35); color: #A7F3D0; }
-    .sport-list, .tasks-list, .tutor-slots, .error-list, .topic-list { display: flex; flex-direction: column; gap: 8px; }
-    .sport-row-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); }
-    .context-panel { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .mode-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.82rem; }
-    .mode-banner.rescue { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.28); color: #FDE68A; }
-    .mode-banner.standard { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); color: #A7F3D0; }
-    .week-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .week-pill { padding: 8px 13px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border-subtle); text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 155px; }
-    .week-pill.active { background: rgba(139,92,246,0.2); border-color: rgba(139,92,246,0.55); }
-    .week-scope-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
-    .scope-item { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px 12px; font-size: 0.8rem; }
-    .scope-item-label { font-size: 0.68rem; text-transform: uppercase; color: var(--cyan); font-weight: 700; display: block; margin-bottom: 3px; }
-    .mobile-day-bar { display: none; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
-    .mobile-day-btn { flex: 1 0 auto; min-width: 54px; padding: 8px 10px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
-    .mobile-day-btn.active { border-color: var(--cyan); color: #fff; }
-    .planner-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; align-items: start; }
-    .day-col { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 340px; }
-    .day-col.is-today { border-color: rgba(6,182,212,0.45); }
-    .day-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid var(--border-subtle); }
-    .today-pill { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: var(--radius-pill); background: rgba(6,182,212,0.18); color: #67E8F9; }
-    .task-item, .tutor-slot, .error-item, .topic-row, .month-card, .lt-block { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
-    .task-item.done { opacity: 0.6; }
-    .task-item.done .task-text, .tutor-slot.done .tutor-input { text-decoration: line-through; color: var(--text-muted); }
-    .task-top, .task-bottom, .error-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .task-checkbox { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--text-muted); display: grid; place-items: center; flex-shrink: 0; font-size: 0.72rem; font-weight: 800; }
-    .task-item.done .task-checkbox { background: var(--emerald); border-color: var(--emerald); color: #04251B; }
-    .task-text { font-size: 0.8rem; flex: 1; }
-    .task-mins { font-size: 0.7rem; color: var(--text-secondary); background: rgba(255,255,255,0.04); padding: 1px 6px; border-radius: 5px; }
-    .task-btn { width: 24px; height: 24px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 0.72rem; color: var(--text-muted); }
-    .task-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
-    .task-btn.play { color: var(--cyan); background: rgba(6,182,212,0.1); }
-    .add-task-trigger { width: 100%; padding: 7px; border-radius: 9px; border: 1px dashed rgba(255,255,255,0.12); color: var(--text-muted); font-size: 0.76rem; font-weight: 600; }
-    .workspace-grid, .classes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
-    .tutor-slot { flex-direction: row; align-items: flex-start; }
-    .tutor-num { width: 24px; height: 24px; border-radius: 7px; background: rgba(139,92,246,0.16); color: #C4B5FD; font-size: 0.76rem; font-weight: 800; display: grid; place-items: center; }
-    .tutor-input { flex: 1; background: transparent; border: none; resize: none; font-size: 0.83rem; }
-    .error-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+
+    /* Today / Energy Hero */
+    .today-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .energy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .energy-card {
+      background: var(--bg-input); border: 1.5px solid var(--border-subtle);
+      border-radius: 12px; padding: 14px 12px; text-align: left;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .energy-card:hover { border-color: var(--border-hover); background: var(--bg-card-elevated); }
+    .energy-card.active.low { border-color: var(--cyan); background: rgba(6, 182, 212, 0.12); }
+    .energy-card.active.medium { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .energy-card.active.high { border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+    .energy-title { font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .energy-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    .today-block-box {
+      background: var(--bg-input); border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .today-block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .today-block-title { font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .today-block-desc { font-size: 0.85rem; color: var(--text-secondary); }
+    .today-alert {
+      padding: 9px 12px; border-radius: 9px; font-size: 0.8rem;
+      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.28); color: #A5F3FC;
+    }
+
+    /* Error Notebook in Center */
+    .trap-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .trap-chip {
+      padding: 5px 10px; border-radius: var(--radius-pill);
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      font-size: 0.73rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .trap-chip:hover { border-color: var(--cyan); color: var(--text-primary); }
+    .trap-chip.active {
+      background: rgba(6, 182, 212, 0.18); border-color: var(--cyan); color: #67E8F9;
+    }
+    .trap-hint-box {
+      display: none; padding: 8px 11px; border-radius: 9px; margin-bottom: 10px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 0.77rem; color: #FDE68A;
+    }
+    .trap-hint-box.visible { display: block; }
+    .error-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .error-form-full { grid-column: 1 / -1; }
-    .error-topic-pill { font-size: 0.7rem; font-weight: 700; color: #67E8F9; background: rgba(6,182,212,0.13); padding: 2px 8px; border-radius: var(--radius-pill); }
-    .topic-row { flex-direction: row; align-items: center; justify-content: space-between; }
-    .stage-pills { display: flex; gap: 5px; }
-    .stage-btn { padding: 4px 8px; border-radius: 7px; font-size: 0.7rem; font-weight: 600; border: 1px solid var(--border-subtle); color: var(--text-muted); }
-    .stage-btn.on-theory { background: rgba(139,92,246,0.2); color: #DDD6FE; }
-    .stage-btn.on-review { background: rgba(6,182,212,0.2); color: #A5F3FC; }
-    .stage-btn.on-cke { background: rgba(16,185,129,0.2); color: #A7F3D0; }
-    .longterm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .lt-set-btn { align-self: flex-start; padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 600; background: rgba(139,92,246,0.14); color: #DDD6FE; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .kpi-value { font-size: 1.55rem; font-weight: 800; }
-    .habit-matrix-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-subtle); margin-bottom: 12px; }
-    .habit-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.8rem; }
-    .habit-table th, .habit-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border-subtle); }
-    .habit-cell-btn { width: 28px; height: 28px; border-radius: 7px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); color: transparent; }
-    .habit-cell-btn.done { background: linear-gradient(135deg, var(--emerald), var(--cyan)); color: #04251B; font-weight: 800; }
-    .habit-reset-badge { padding: 3px 5px; border-radius: 6px; background: rgba(148,163,184,0.12); color: var(--text-muted); font-size: 0.58rem; font-weight: 700; }
+    .error-list { display: flex; flex-direction: column; gap: 9px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
+    .error-item {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .error-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .error-topic-pill {
+      font-size: 0.7rem; font-weight: 700; color: #67E8F9;
+      background: rgba(6, 182, 212, 0.13); padding: 2px 8px; border-radius: var(--radius-pill);
+    }
+    .error-tag-pill {
+      font-size: 0.68rem; font-weight: 700; color: #FDE68A;
+      background: rgba(245, 158, 11, 0.14); padding: 2px 8px; border-radius: var(--radius-pill);
+    }
+    .rep-btn {
+      padding: 3px 9px; border-radius: 7px; font-size: 0.72rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6EE7B7;
+    }
+    .rep-btn:hover { background: rgba(16, 185, 129, 0.25); }
+
+    /* Tutor Card */
+    .tutor-slots { display: flex; flex-direction: column; gap: 8px; }
+    .tutor-slot {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 9px; display: flex; align-items: flex-start; gap: 9px;
+    }
+    .tutor-slot.done .tutor-input { text-decoration: line-through; color: var(--text-muted); }
+    .tutor-num {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: rgba(139, 92, 246, 0.18); color: #C4B5FD;
+      font-size: 0.76rem; font-weight: 800; display: grid; place-items: center;
+    }
+    .tutor-input { flex: 1; background: transparent; border: none; resize: none; font-size: 0.83rem; }
+    .check-box {
+      width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--text-muted);
+      display: grid; place-items: center; flex-shrink: 0; font-size: 0.74rem; font-weight: 800;
+    }
+    .check-box.checked { background: var(--emerald); border-color: var(--emerald); color: #04251B; }
+
+    /* Maps */
+    .progress-track {
+      width: 100%; height: 8px; background: rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-pill); overflow: hidden; margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%; border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald));
+      transition: width 260ms ease;
+    }
+    .classes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .topic-list { display: flex; flex-direction: column; gap: 7px; }
+    .topic-row {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 9px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topic-name { font-size: 0.84rem; font-weight: 600; }
+    .topic-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+    .status-badge {
+      font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill);
+      display: inline-block; margin-top: 3px;
+    }
+    .st-none { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); }
+    .st-started { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; }
+    .st-progress { background: rgba(6, 182, 212, 0.18); color: #67E8F9; }
+    .st-done { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
+    .stage-btn {
+      padding: 5px 9px; border-radius: 7px; font-size: 0.71rem; font-weight: 700;
+      border: 1px solid var(--border-subtle); color: var(--text-muted); background: rgba(255,255,255,0.02);
+    }
+    .stage-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .stage-btn.on-theory { background: rgba(139, 92, 246, 0.22); border-color: rgba(139, 92, 246, 0.5); color: #DDD6FE; }
+    .stage-btn.on-review { background: rgba(6, 182, 212, 0.22); border-color: rgba(6, 182, 212, 0.5); color: #A5F3FC; }
+    .stage-btn.on-cke { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #A7F3D0; }
+
+    /* Week & Sport View */
+    .sport-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .sport-box {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .sport-slots { display: flex; gap: 6px; }
+    .sport-slot-btn {
+      flex: 1; padding: 8px 6px; border-radius: 8px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);
+      font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);
+    }
+    .sport-slot-btn.done {
+      background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.55); color: #FDE68A;
+    }
+    .planner-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    .day-col {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card); padding: 11px;
+      display: flex; flex-direction: column; gap: 8px; min-height: 280px;
+    }
+    .day-col.is-today { border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.2); }
+    .day-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+    .fixed-event {
+      padding: 6px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--cyan);
+      display: flex; justify-content: space-between; gap: 6px;
+    }
+    .task-item {
+      background: var(--bg-input); border: 1px solid var(--border-subtle);
+      border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .task-item.done { opacity: 0.55; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
+    .task-text { font-size: 0.79rem; flex: 1; }
+    .task-btn {
+      width: 24px; height: 24px; border-radius: 6px;
+      display: inline-grid; place-items: center; font-size: 0.74rem; color: var(--text-muted);
+    }
+    .task-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+    .task-btn.play { color: var(--cyan); background: rgba(6, 182, 212, 0.12); }
+    .add-task-trigger {
+      width: 100%; padding: 7px; border-radius: 9px;
+      border: 1px dashed rgba(255,255,255,0.14); color: var(--text-muted);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .add-task-trigger:hover { border-color: var(--cyan); color: var(--text-primary); }
+    .pdf-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .pdf-chip {
+      padding: 9px 10px; border-radius: 9px; background: var(--bg-input);
+      border: 1px solid var(--border-subtle); font-size: 0.78rem; font-weight: 600;
+      color: var(--text-secondary); text-align: left;
+    }
+    .pdf-chip.done { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #A7F3D0; }
+
+    /* Bottom Execution Dock */
     .exec-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 14px 12px; pointer-events: none; }
-    .exec-inner { max-width: 1520px; margin: 0 auto; background: rgba(15,21,33,0.96); backdrop-filter: blur(18px); border: 1px solid rgba(139,92,246,0.32); border-radius: 16px; box-shadow: var(--shadow-bar); pointer-events: auto; overflow: hidden; }
-    .exec-alert-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: rgba(245,158,11,0.22); color: #FEF3C7; font-weight: 700; }
+    .exec-inner {
+      max-width: 1480px; margin: 0 auto;
+      background: rgba(15, 21, 33, 0.96); backdrop-filter: blur(18px);
+      border: 1px solid rgba(139, 92, 246, 0.36); border-radius: 16px;
+      box-shadow: var(--shadow-bar); pointer-events: auto; overflow: hidden;
+    }
+    .exec-alert-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: rgba(245, 158, 11, 0.24); color: #FEF3C7; font-weight: 700; font-size: 0.85rem;
+    }
     .exec-alert-banner.visible { display: flex; }
     .exec-summary-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; }
-    .exec-timer-readout { font-size: 1.45rem; font-weight: 800; min-width: 78px; }
-    .exec-quick-btn { padding: 7px 13px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; background: var(--bg-card-elevated); border: 1px solid var(--border-subtle); }
-    .exec-quick-btn.start { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; }
-    .exec-drawer { display: none; padding: 14px 16px; border-top: 1px solid var(--border-subtle); gap: 16px; grid-template-columns: 1.2fr 1fr; }
+    .exec-timer-readout { font-size: 1.48rem; font-weight: 800; min-width: 78px; color: #fff; }
+    .exec-quick-btn {
+      padding: 7px 13px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+      background: var(--bg-card-elevated); border: 1px solid var(--border-subtle);
+    }
+    .exec-quick-btn.start { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; border: none; }
+    .exec-drawer {
+      display: none; padding: 14px 16px; border-top: 1px solid var(--border-subtle);
+      gap: 16px; grid-template-columns: 1.2fr 1fr;
+    }
     .exec-drawer.open { display: grid; }
     .zdarte-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
-    .zdarte-slot { padding: 10px 6px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border-subtle); font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
-    .zdarte-slot.checked { background: rgba(16,185,129,0.18); color: #6EE7B7; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(5,7,11,0.78); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
+    .zdarte-slot {
+      padding: 10px 6px; border-radius: 10px; background: var(--bg-input);
+      border: 1px solid var(--border-subtle); font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);
+    }
+    .zdarte-slot.checked { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #6EE7B7; }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 7, 11, 0.8);
+      display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--bg-card); border: 1px solid var(--border-hover); border-radius: 16px; max-width: 420px; width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .btn-danger { background: rgba(244,63,94,0.22); border: 1px solid rgba(244,63,94,0.55); color: #FECDD3; padding: 8px 14px; border-radius: 9px; font-weight: 700; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border-hover);
+      border-radius: 16px; max-width: 500px; width: 100%; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card);
+    }
     .toast-stack { position: fixed; top: 16px; right: 16px; z-index: 140; display: flex; flex-direction: column; gap: 8px; }
-    .toast { background: rgba(22,30,46,0.96); border: 1px solid rgba(6,182,212,0.4); color: var(--text-primary); padding: 10px 14px; border-radius: 11px; font-size: 0.81rem; }
-    @media (max-width: 980px) {
-      .analytics-grid, .classes-grid, .workspace-grid, .kpi-grid, .exec-drawer { grid-template-columns: 1fr; }
-      .mobile-day-bar { display: flex; }
-      .planner-grid { grid-template-columns: 1fr; }
-      .day-col { display: none; }
-      .day-col.mobile-active, .planner-grid.show-all-days .day-col { display: flex; }
+    .toast {
+      background: rgba(22, 30, 46, 0.96); border: 1px solid rgba(6, 182, 212, 0.45);
+      color: var(--text-primary); padding: 10px 14px; border-radius: 11px; font-size: 0.82rem; box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 1080px) {
+      .today-layout, .classes-grid, .exec-drawer { grid-template-columns: 1fr; }
+      .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sport-grid, .pdf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .energy-grid, .planner-grid, .error-form { grid-template-columns: 1fr; }
+      .app-shell { padding: 12px 12px 24px; }
     }
   </style>
 </head>
@@ -178,139 +433,228 @@
     <header class="app-header">
       <div class="header-top">
         <div class="brand-group">
-          <div class="brand-logo" aria-hidden="true">⏱</div>
+          <div class="brand-logo" aria-hidden="true">⚡</div>
           <div>
-            <div class="brand-title">Quiet Progress <span class="brand-badge">Biologia PR + Matma PP 2027</span></div>
-            <div class="brand-subtitle" id="header-date-label">Start od poniedziałku 28.12.2026 • Spokojna egzekucja</div>
+            <div class="brand-title">Quiet Progress 4.0 <span class="brand-badge">Biologia PR + Matma PP</span></div>
+            <div class="brand-subtitle" id="header-today-label">Ładowanie daty...</div>
           </div>
         </div>
-        <div class="countdown-group">
-          <div class="countdown-pill"><span class="countdown-dot zero"></span><div><span class="countdown-label">Stan na zero (31.12.2026)</span><span class="countdown-value tabular" id="cd-stan-zero">—</span></div></div>
-          <div class="countdown-pill"><span class="countdown-dot matura"></span><div><span class="countdown-label">Matura BIO PR (10.05.2027)</span><span class="countdown-value tabular" id="cd-matura">—</span></div></div>
+        <div class="row">
+          <div class="countdown-pill">
+            <span class="countdown-dot schedule"></span>
+            <div>
+              <span class="countdown-label">Dziś w grafiku</span>
+              <span class="countdown-value" id="header-today-schedule">—</span>
+            </div>
+          </div>
+          <div class="countdown-pill">
+            <span class="countdown-dot matura"></span>
+            <div>
+              <span class="countdown-label">Matura Biologia PR (10.05.2027)</span>
+              <span class="countdown-value tabular" id="cd-matura">—</span>
+            </div>
+          </div>
         </div>
       </div>
+
       <div class="header-bottom">
-        <nav class="nav-tabs">
-          <button class="nav-tab active" data-tab="week">Tydzień</button>
-          <button class="nav-tab" data-tab="map">Mapa Biologii</button>
-          <button class="nav-tab" data-tab="math">Mapa Matematyki</button>
-          <button class="nav-tab" data-tab="habits">Nawyki & Trend</button>
+        <nav class="nav-tabs" aria-label="Nawigacja główna">
+          <button class="nav-tab active" data-tab="today">1 Okno na dziś &amp; Błędy</button>
+          <button class="nav-tab" data-tab="bio">Mapa Biologii (40)</button>
+          <button class="nav-tab" data-tab="math">Mapa Matematyki (12)</button>
+          <button class="nav-tab" data-tab="week">Tydzień &amp; Sport</button>
         </nav>
-        <div class="header-controls">
-          <div class="mode-switcher">
-            <button class="mode-btn rescue" data-mode="rescue">Tryb Ratunkowy (XII)</button>
-            <button class="mode-btn standard" data-mode="standard">Tryb Standardowy (I–V)</button>
-          </div>
-          <div class="data-actions">
-            <button class="icon-btn" id="btn-export-json">Eksport JSON</button>
-            <button class="icon-btn" id="btn-import-json">Import JSON</button>
-            <button class="icon-btn danger" id="btn-reset-data">Reset</button>
-            <input type="file" id="import-file-input" accept="application/json,.json" hidden />
-          </div>
+
+        <div class="row">
+          <button class="icon-btn" id="btn-shield-toggle" title="Ukrywa paski procentowe, zostawia spokojne statusy">🛡 Tarcza (%): WŁ</button>
+          <button class="icon-btn" id="btn-sync-modal">⇄ Szybki Transfer</button>
+          <button class="icon-btn" id="btn-export-json">Eksport JSON</button>
+          <button class="icon-btn" id="btn-import-json">Import JSON</button>
+          <button class="icon-btn danger" id="btn-reset-data">Reset</button>
+          <input type="file" id="import-file-input" accept="application/json,.json" hidden />
         </div>
       </div>
     </header>
 
-    <main id="view-week" class="view-section active">
-      <section class="analytics-grid">
-        <div class="analytics-card"><div class="analytics-label"><span>Aktywność dzienna (min)</span><span class="tabular" id="activity-total-mins">0 / 0m</span></div><div id="activity-bar-svg-wrap"></div></div>
-        <div class="analytics-card"><div class="analytics-label"><span>Postęp tygodnia</span><span class="tabular" id="week-ring-badge">0 zadań</span></div><div class="week-ring-wrap"><div id="week-ring-svg-wrap"></div><div><div class="week-ring-big tabular" id="week-ring-pct">0%</div><div class="card-meta tabular" id="week-ring-tasks">0 z 0 zadań</div><div class="card-meta tabular" id="week-ring-mins">0 z 0 min</div></div></div></div>
-        <div class="analytics-card"><div class="analytics-label"><span>Zaległe PDF-y (Klasa III)</span><span class="tabular" id="pdf-progress-label">0/4 • 0%</span></div><div><div class="progress-track"><div class="progress-fill" id="pdf-progress-bar" style="width:0%"></div></div><div class="pdf-chips" id="pdf-chips-container"></div></div></div>
-        <div class="analytics-card"><div class="analytics-label"><span>Licznik sportu</span><span class="tabular" id="sport-total-label">0 / 5</span></div><div class="sport-list" id="sport-counters-container"></div></div>
-      </section>
+    <!-- VIEW 1: 1 OKNO NA DZIŚ & ZESZYT BŁĘDÓW -->
+    <main id="view-today" class="view-section active">
+      <div class="today-layout">
+        <div class="stack">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1 Okno na dziś — dopasuj blok do energii</h2>
+                <span class="card-meta">Bez sztywnych dat i poczucia winy. Wybierz energię i odpal 1 konkretny blok.</span>
+              </div>
+              <select class="select-field" id="today-day-select" style="width:auto;min-width:140px;" aria-label="Wybierz dzień tygodnia"></select>
+            </div>
 
-      <section class="context-panel" id="week-context-panel"></section>
-      <div class="mobile-day-bar" id="mobile-day-bar"></div>
-      <section class="planner-grid" id="planner-grid"></section>
+            <div class="energy-grid" id="energy-selector">
+              <button class="energy-card low" data-energy="low">
+                <span class="energy-title">Niska <span>15–20m</span></span>
+                <span class="energy-sub">Podtrzymanie / Zeszyt błędów / RESET</span>
+              </button>
+              <button class="energy-card medium" data-energy="medium">
+                <span class="energy-title">Średnia <span>30–45m</span></span>
+                <span class="energy-sub">Zdarte Płyty (5 zad.) lub Matma 30m</span>
+              </button>
+              <button class="energy-card high" data-energy="high">
+                <span class="energy-title">Wysoka <span>60–75m</span></span>
+                <span class="energy-sub">Głęboka praca / nowy dział / arkusz</span>
+              </button>
+            </div>
 
-      <section class="workspace-grid">
-        <div class="card">
-          <div class="card-header"><div><h2 class="card-title">Kartka 3 pytań do korepetytora</h2><span class="card-meta">Przed czwartkowymi zajęciami</span></div><button class="btn-secondary" id="btn-clear-tutor-done">Wyczyść omówione</button></div>
-          <div class="tutor-slots" id="tutor-slots-container"></div>
+            <div class="today-block-box" id="today-block-container"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Kartka 3 pytań do korepetytora</h2>
+                <span class="card-meta">Pod niedzielne korepetycje z biologii (Niedziela 9:00)</span>
+              </div>
+              <button class="btn-secondary" id="btn-clear-tutor-done">Wyczyść omówione</button>
+            </div>
+            <div class="tutor-slots" id="tutor-slots-container"></div>
+          </section>
         </div>
-        <div class="card">
-          <div class="card-header"><div><h2 class="card-title">Zeszyt błędów CKE</h2><span class="card-meta">Brakujące słowa-klucze i mechanizmy</span></div><select class="select-field" id="error-filter-select" style="width:auto;min-width:140px;"></select></div>
+
+        <!-- ZESZYT BŁĘDÓW CKE W CENTRUM -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Zeszyt błędów CKE (Centrum)</h2>
+              <span class="card-meta">Każda seria zadań kończy się min. 1 wpisem pułapki.</span>
+            </div>
+            <span class="card-meta tabular" id="error-count-badge">0 wpisów</span>
+          </div>
+
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;font-weight:700;">Kliknij tag pułapki (ze źródeł):</div>
+          <div class="trap-chips" id="trap-chips-container"></div>
+          <div class="trap-hint-box" id="trap-hint-box"></div>
+
           <form class="error-form" id="error-notebook-form">
-            <div class="error-form-full"><select class="select-field" id="err-topic-select" required></select></div>
-            <input type="text" class="input-field" id="err-mistake-input" placeholder="Mój błąd" required />
-            <input type="text" class="input-field" id="err-cke-input" placeholder="Wymaganie klucza CKE" required />
-            <div class="error-form-full" style="display:flex;justify-content:flex-end;"><button type="submit" class="btn-primary">+ Zapisz</button></div>
+            <select class="select-field" id="err-subject-select" aria-label="Przedmiot">
+              <option value="BIO">Biologia PR</option>
+              <option value="MAT">Matematyka PP</option>
+            </select>
+            <select class="select-field" id="err-topic-select" aria-label="Dział" required></select>
+            <input type="text" class="input-field error-form-full" id="err-mistake-input" placeholder="Mój błąd (np. zapisałem ab zamiast aabb / pomyliłem 3'→5')" required />
+            <input type="text" class="input-field error-form-full" id="err-cke-input" placeholder="Klucz CKE / poprawny zapis (konkretne słowa-klucze)" required />
+            <div class="error-form-full row between">
+              <span class="card-meta" id="selected-tag-label">Tag: brak (opcjonalny)</span>
+              <button type="submit" class="btn-primary">+ Zapisz w Zeszycie błędów</button>
+            </div>
           </form>
+
+          <div class="row" style="margin-bottom:10px;">
+            <select class="select-field" id="error-filter-subject" style="width:auto;min-width:120px;">
+              <option value="ALL">Wszystkie</option>
+              <option value="BIO">Biologia PR</option>
+              <option value="MAT">Matematyka PP</option>
+            </select>
+            <select class="select-field" id="error-filter-tag" style="width:auto;min-width:140px;"></select>
+            <input type="search" class="input-field" id="error-search-input" placeholder="Szukaj błędu lub słowa-klucza..." style="flex:1;min-width:150px;" />
+          </div>
+
           <div class="error-list" id="error-list-container"></div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <main id="view-map" class="view-section">
+    <!-- VIEW 2: MAPA BIOLOGII (40 TEMATÓW) -->
+    <main id="view-bio" class="view-section">
       <div class="card" style="margin-bottom:16px;">
-        <div class="card-header"><h2 class="card-title">Mapa Biologii (Klasy I–IV)</h2><span class="tabular" id="map-overall-stats" style="color:var(--emerald);font-weight:700;">0%</span></div>
-        <div class="progress-track"><div class="progress-fill" id="map-overall-bar" style="width:0%"></div></div>
-        <div class="row" style="justify-content:space-between;margin-top:8px;">
-          <span class="card-meta tabular" id="map-overall-breakdown"></span>
-          <div class="row">
-            <button class="mode-btn active standard" data-map-filter="all">Wszystkie</button>
-            <button class="mode-btn" data-map-filter="todo">Do zrobienia</button>
-            <button class="mode-btn" data-map-filter="done">Zamknięte</button>
-            <input type="search" class="input-field" id="map-search-input" placeholder="Szukaj..." style="width:180px;" />
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Mapa Biologii PR — Klasy I–IV (40 tematów)</h2>
+            <span class="card-meta" id="bio-map-summary"></span>
           </div>
+          <span class="tabular" id="bio-map-pct" style="color:var(--emerald);font-weight:800;"></span>
+        </div>
+        <div class="progress-track" id="bio-map-bar-wrap"><div class="progress-fill" id="bio-map-bar" style="width:0%"></div></div>
+        <div class="row between" style="margin-top:10px;">
+          <div class="pill-switcher">
+            <button class="pill-btn active" data-bio-filter="all">Wszystkie</button>
+            <button class="pill-btn" data-bio-filter="todo">Do zrobienia</button>
+            <button class="pill-btn" data-bio-filter="done">Domknięte</button>
+          </div>
+          <input type="search" class="input-field" id="bio-search-input" placeholder="Szukaj tematu z biologii..." style="width:240px;" />
         </div>
       </div>
       <section class="classes-grid" id="biology-classes-grid"></section>
-      <section class="card"><div class="card-header"><h2 class="card-title">Plan długofalowy (Styczeń–Kwiecień)</h2></div><div class="longterm-grid" id="longterm-plan-grid"></div></section>
     </main>
 
+    <!-- VIEW 3: MAPA MATEMATYKI (12 DZIAŁÓW) -->
     <main id="view-math" class="view-section">
       <div class="card" style="margin-bottom:16px;">
-        <div class="card-header"><h2 class="card-title">Mapa Matematyki (PP)</h2><span class="tabular" id="math-overall-stats" style="color:var(--violet);font-weight:700;">0%</span></div>
-        <div class="progress-track"><div class="progress-fill" id="math-overall-bar" style="width:0%"></div></div>
-        <div class="row" style="justify-content:space-between;margin-top:8px;">
-          <span class="card-meta tabular" id="math-overall-breakdown"></span>
-          <div class="row">
-            <button class="mode-btn active standard" data-math-filter="all">Wszystkie</button>
-            <button class="mode-btn" data-math-filter="todo">Do zrobienia</button>
-            <button class="mode-btn" data-math-filter="done">Zamknięte</button>
-            <input type="search" class="input-field" id="math-search-input" placeholder="Szukaj..." style="width:180px;" />
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Mapa Matematyki PP — Pełny zakres (12 działów)</h2>
+            <span class="card-meta" id="math-map-summary"></span>
           </div>
+          <span class="tabular" id="math-map-pct" style="color:var(--violet);font-weight:800;"></span>
+        </div>
+        <div class="progress-track" id="math-map-bar-wrap"><div class="progress-fill" id="math-map-bar" style="width:0%"></div></div>
+        <div class="row between" style="margin-top:10px;">
+          <div class="pill-switcher">
+            <button class="pill-btn active" data-math-filter="all">Wszystkie</button>
+            <button class="pill-btn" data-math-filter="todo">Do zrobienia</button>
+            <button class="pill-btn" data-math-filter="done">Domknięte</button>
+          </div>
+          <input type="search" class="input-field" id="math-search-input" placeholder="Szukaj działu z matmy..." style="width:240px;" />
         </div>
       </div>
       <section class="classes-grid" id="math-classes-grid"></section>
-      <section class="card"><div class="card-header"><h2 class="card-title">Harmonogram Matematyki PP</h2></div><div class="longterm-grid" id="math-plan-grid"></div></section>
     </main>
 
-    <main id="view-habits" class="view-section">
-      <section class="kpi-grid" id="habits-kpi-grid"></section>
+    <!-- VIEW 4: TYDZIEŃ & SPORT -->
+    <main id="view-week" class="view-section">
       <section class="card" style="margin-bottom:16px;">
         <div class="card-header">
-          <h2 class="card-title">Trend regularności</h2>
-          <div class="mode-switcher">
-            <button class="mode-btn active standard" data-habit-range="7">7 dni</button>
-            <button class="mode-btn" data-habit-range="30">30 dni</button>
+          <div>
+            <h2 class="card-title">Licznik sportu w tygodniu (pod AWF)</h2>
+            <span class="card-meta">Cel tygodniowy: 1x basen, 2x bieg długi, 1x sprint, 2x siłownia.</span>
+          </div>
+          <div class="row">
+            <span class="tabular" id="sport-total-badge" style="font-weight:800;color:var(--amber);">0 / 6</span>
+            <button class="btn-secondary" id="btn-reset-sport">Nowy tydzień sportowy</button>
           </div>
         </div>
-        <div id="habits-trend-svg-wrap"></div>
+        <div class="sport-grid" id="sport-grid-container"></div>
       </section>
+
+      <section class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Zaległe PDF-y (Klasa III — Anatomia)</h2>
+            <span class="card-meta">Kliknij po domknięciu arkusza (tryb co 2. zadania).</span>
+          </div>
+          <span class="tabular card-meta" id="pdf-summary-label">0 / 4</span>
+        </div>
+        <div class="pdf-chips" id="pdf-chips-container"></div>
+      </section>
+
       <section class="card">
-        <div class="card-header"><h2 class="card-title">Matryca nawyków</h2><span class="card-meta" id="habit-protection-info"></span></div>
-        <div class="habit-matrix-wrap"><table class="habit-table" id="habit-matrix-table"></table></div>
-        <form class="row" id="habit-add-form">
-          <input type="text" class="input-field" id="new-habit-name" placeholder="Nowy nawyk..." style="flex:1;min-width:200px;" required />
-          <select class="select-field" id="new-habit-type" style="width:auto;">
-            <option value="study">Naukowy (chroni RESET)</option>
-            <option value="sport">Sportowy</option>
-            <option value="recovery">Regeneracyjny</option>
-          </select>
-          <button type="submit" class="btn-primary">+ Dodaj</button>
-        </form>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Plan tygodnia (Twój aktualny grafik od stycznia 2027)</h2>
+            <span class="card-meta">Stałe zajęcia są przypięte na górze dni. Zadania możesz dowolnie dodawać i uruchamiać stoperem.</span>
+          </div>
+          <button class="btn-secondary" id="btn-reset-week-checks">Odznacz zadania na nowy tydzień</button>
+        </div>
+        <div class="planner-grid" id="planner-grid"></div>
       </section>
     </main>
   </div>
 
+  <!-- BOTTOM EXECUTION DOCK -->
   <aside class="exec-dock">
     <div class="exec-inner">
       <div class="exec-alert-banner" id="exec-alert-banner">
-        <span id="exec-alert-text">Zadzwonił stoper = koniec sesji</span>
+        <span id="exec-alert-text">Zadzwonił stoper = bezwzględny koniec sesji!</span>
         <div class="row">
-          <button class="btn-secondary" id="exec-alert-mark-done" style="display:none;">Odhacz zadanie</button>
+          <button class="btn-secondary" id="exec-alert-mark-done" style="display:none;">✓ Odhacz zadanie</button>
           <button class="btn-secondary" id="exec-alert-dismiss">Zamknij</button>
         </div>
       </div>
@@ -318,23 +662,29 @@
         <div class="row" style="flex:1;min-width:0;">
           <div class="exec-timer-readout tabular" id="exec-timer-display">45:00</div>
           <div style="min-width:0;">
-            <div style="font-size:0.68rem;text-transform:uppercase;color:var(--violet);font-weight:700;" id="exec-mode-label">Rygor Budzika</div>
-            <div style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="exec-active-task-label">Wybierz preset lub ▶ na zadaniu</div>
+            <div style="font-size:0.68rem;text-transform:uppercase;color:var(--violet);font-weight:800;" id="exec-mode-label">Rygor Budzika</div>
+            <div style="font-size:0.83rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="exec-active-task-label">Wybierz preset lub uruchom blok z „1 Okna na dziś”</div>
           </div>
         </div>
         <div class="row">
           <button class="exec-quick-btn start" id="exec-btn-toggle">▶ Start</button>
           <button class="exec-quick-btn" id="exec-btn-reset">Reset</button>
-          <button class="exec-quick-btn" id="exec-btn-expand">Panel ▴</button>
+          <button class="exec-quick-btn" id="exec-btn-expand">Presety &amp; Zdarte Płyty ▴</button>
         </div>
       </div>
       <div class="exec-drawer" id="exec-drawer">
-        <div class="card">
-          <div class="card-header"><span class="card-title">Rygor Budzika</span><button class="btn-secondary" id="exec-btn-sound-test">Test dźwięku</button></div>
+        <div class="card" style="padding:13px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <span class="card-title" style="font-size:0.85rem;">Rozdzielone presety (BIO vs MAT vs CKE)</span>
+            <button class="btn-secondary" id="exec-btn-sound-test">Test dźwięku</button>
+          </div>
           <div class="row" id="exec-preset-grid"></div>
         </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">Zdarte Płyty (5 zadań)</span><button class="btn-secondary" id="zdarte-btn-reset">Nowa seria</button></div>
+        <div class="card" style="padding:13px;">
+          <div class="card-header" style="margin-bottom:10px;">
+            <span class="card-title" style="font-size:0.85rem;">Zdarte Płyty (5 zadań bez klucza)</span>
+            <button class="btn-secondary" id="zdarte-btn-reset">Nowa seria</button>
+          </div>
           <div class="zdarte-grid" id="zdarte-slots-grid"></div>
           <div class="card-meta" id="zdarte-status-text" style="margin-top:8px;"></div>
         </div>
@@ -342,49 +692,72 @@
     </div>
   </aside>
 
-  <div class="modal-backdrop" id="confirm-modal">
+  <!-- MODAL: SZYBKI TRANSFER -->
+  <div class="modal-backdrop" id="sync-modal">
     <div class="modal-box">
-      <h3>Bezpieczny reset danych</h3>
-      <p class="card-meta">Wyzeruje postępy w planerze, Mapie Biologii, Zeszycie błędów i Nawykach.</p>
-      <div class="row" style="justify-content:flex-end;">
-        <button class="btn-secondary" id="modal-cancel-btn">Anuluj</button>
-        <button class="btn-danger" id="modal-confirm-btn">Tak, zresetuj</button>
+      <h3>⇄ Szybki Transfer (Telefon ↔ Laptop)</h3>
+      <p class="card-meta">Skopiuj kod stanu na jednym urządzeniu, wyślij sobie (np. Messenger / Notatki) i wklej na drugim urządzeniu.</p>
+      <div class="row">
+        <button class="btn-primary" id="btn-copy-sync-code">Kopiuj mój kod stanu</button>
+        <span class="card-meta" id="sync-copy-status"></span>
+      </div>
+      <textarea class="textarea-field" id="sync-code-input" rows="4" placeholder="Wklej tutaj kod stanu z drugiego urządzenia..."></textarea>
+      <div class="row between">
+        <button class="btn-secondary" id="sync-modal-close">Zamknij</button>
+        <button class="btn-emerald" id="btn-apply-sync-code">Wczytaj stan z kodu</button>
       </div>
     </div>
   </div>
+
+  <!-- MODAL: RESET -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-box">
+      <h3>Bezpieczny reset danych</h3>
+      <p class="card-meta">Wyzeruje wszystkie postępy w Quiet Progress 4.0 (mapy, Zeszyt błędów, pytania i sport). Przed resetem warto kliknąć „Eksport JSON”.</p>
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn-secondary" id="modal-cancel-btn">Anuluj</button>
+        <button class="btn-danger" id="modal-confirm-btn">Tak, zresetuj wszystko</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-stack" id="toast-stack"></div>
 
   <script>
     (() => {
       'use strict';
-      const STORAGE_KEY = 'qp_matura_bio_v3';
+
+      const STORAGE_KEY = 'qp_matura_v4';
+      const LEGACY_KEY = 'qp_matura_bio_v3';
+
       const WEEKDAYS = [
-        { id: 'mon', short: 'PON', label: 'Poniedziałek', color: '#8B5CF6' },
-        { id: 'tue', short: 'WT',  label: 'Wtorek',       color: '#6366F1' },
-        { id: 'wed', short: 'ŚR',  label: 'Środa',        color: '#06B6D4' },
-        { id: 'thu', short: 'CZW', label: 'Czwartek',     color: '#14B8A6' },
-        { id: 'fri', short: 'PT',  label: 'Piątek',       color: '#10B981' },
-        { id: 'sat', short: 'SOB', label: 'Sobota',       color: '#84CC16' },
-        { id: 'sun', short: 'NIE', label: 'Niedziela',    color: '#F59E0B' }
+        { id: 'mon', jsDay: 1, short: 'PON', label: 'Poniedziałek', color: '#8B5CF6', fixed: [], capacity: 'full' },
+        { id: 'tue', jsDay: 2, short: 'WT',  label: 'Wtorek',       color: '#6366F1', fixed: [{ time: '17:00', text: 'Korki Polski', cat: 'POL' }], capacity: 'busy' },
+        { id: 'wed', jsDay: 3, short: 'ŚR',  label: 'Środa',        color: '#06B6D4', fixed: [{ time: '18:00', text: 'Korki Angielski', cat: 'ANG' }], capacity: 'busy' },
+        { id: 'thu', jsDay: 4, short: 'CZW', label: 'Czwartek',     color: '#14B8A6', fixed: [{ time: '16:30', text: 'Basen', cat: 'SPORT' }], capacity: 'busy' },
+        { id: 'fri', jsDay: 5, short: 'PT',  label: 'Piątek',       color: '#10B981', fixed: [], capacity: 'full' },
+        { id: 'sat', jsDay: 6, short: 'SOB', label: 'Sobota',       color: '#84CC16', fixed: [{ time: 'Opcj.', text: 'Dzień lekki / RESET', cat: 'RESET' }], capacity: 'weekend_sat' },
+        { id: 'sun', jsDay: 0, short: 'NIE', label: 'Niedziela',    color: '#F59E0B', fixed: [{ time: '09:00', text: 'Korki Biologia', cat: 'BIO' }], capacity: 'weekend_sun' }
       ];
-      const RESCUE_WEEKS = [
-        { id: 'dec_w1', label: 'Tydzień 1', dates: '01–06.12', title: 'Genetyka cz. 1 & Równania', main: 'BIO: Genetyka klasyczna cz. 1 + Hormonalny.', review: 'Kl. I (cukry, białka) + PDF kl. III co 2. zad.', math: 'Równania i nierówności.', pdf: 'Start grudzień' },
-        { id: 'dec_w2', label: 'Tydzień 2', dates: '07–13.12', title: 'Sprzężenia & Funkcje cz. 1', main: 'BIO: Sprzężenia, zmienność, rozrodczy.', review: 'Kl. I (podziały, metabolizm).', math: 'Funkcje cz. 1.', pdf: 'Domknięcie fizjologii' },
-        { id: 'dec_w3', label: 'Tydzień 3', dates: '14–20.12', title: 'Biotechnologia & Ciągi', main: 'BIO: Biotechnologia (PCR, GMO).', review: 'Kl. I → 100%, nerwowy PDF.', math: 'Funkcje cz. 2 + Ciągi.', pdf: 'Próg świąteczny' },
-        { id: 'dec_w4', label: 'Tydzień 4', dates: '28.12–03.01', title: 'Ewolucjonizm & Audyt (Start Pn 28.12)', main: 'BIO: Ewolucjonizm • Przerwa świąteczna za nami.', review: 'Kl. III powtórki + Wielki Audyt do 31.12.', math: 'Trygonometria + arkusz PP.', pdf: 'Stan na zero 31.12' }
+
+      const TRAP_TAGS = [
+        { id: 'genotyp_gameta', subj: 'BIO', label: 'Genotyp vs gameta', hint: 'Wpisuj pełne genotypy diploidalne (aabb, BbRr), a nie gamety (ab). W AB0 używaj I^A, I^B, i.' },
+        { id: 'fenotyp_proporcje', subj: 'BIO', label: 'Fenotyp i sumowanie klas', hint: 'Sprawdź, czy pytają o fenotyp (grupy krwi) czy genotyp. Sumuj klasy fenotypowe i pilnuj podgrupy w prawdopodobieństwie.' },
+        { id: 'kierunek_53', subj: 'BIO', label: "Kierunek 5'→3' / telomeraza", hint: "Polimeraza DNA dobudowuje wyłącznie w kierunku 5'→3' (wymaga wolnego końca 3'). Semikonserwatywność = 1 nić stara + 1 nowa." },
+        { id: 'kod_tabela', subj: 'BIO', label: 'Kod genetyczny + tabela', hint: 'Kod genetyczny (słownik) ≠ DNA (materiał). Zawsze podaj konkretny przykład kodonu/aminokwasu z tabeli, gdy proszą.' },
+        { id: 'translacja_splicing', subj: 'BIO', label: 'Translacja / splicing / histony', hint: 'Rybosom: P (start/peptyd), A (nowy aa-tRNA), E (wyjście). Splicing tylko u eukariontów. Acetylacja → zniesienie (+) → luźna chromatyna → dostęp pol. RNA.' },
+        { id: 'fizjologia_osmoza', subj: 'BIO', label: 'Fizjologia i osmoza', hint: 'Przez szczelinę synaptyczną przechodzi neuroprzekaźnik (nie pęcherzyk!). Pilnuj roztworu hipotonicznego vs hipertonicznego.' },
+        { id: 'lancuch_cke', subj: 'BIO', label: 'Urwany łańcuch CKE', hint: 'Nie gub środkowego ogniwa! Np. więcej G–C → 3 wiązania wodorowe (vs 2 w A–T) → więcej energii → wyższa temp. denaturacji.' },
+        { id: 'mat_dziedzina', subj: 'MAT', label: 'Dziedzina / założenia', hint: 'Zawsze zapisz dziedzinę (mianownik ≠ 0, pod pierwiastkiem ≥ 0, liczba logarytmowana > 0) przed rozwiązaniem!' },
+        { id: 'mat_znak', subj: 'MAT', label: 'Znak nierówności / wzory', hint: 'Przy mnożeniu/dzieleniu nierówności przez liczbę ujemną odwracaj znak. Pilnuj wzorów skróconego mnożenia.' }
       ];
-      const PDF_BACKLOG_META = [
-        { id: 'pdf_krw', label: 'Krwionośny 11–36.5', linkedTopicId: 'c3_uklad_krazenia' },
-        { id: 'pdf_odp', label: 'Odpornościowy 11–24', linkedTopicId: 'c3_uklad_odpornosciowy' },
-        { id: 'pdf_mocz', label: 'Moczowy', linkedTopicId: 'c3_uklad_moczowy' },
-        { id: 'pdf_odd', label: 'Oddechowy 1–19', linkedTopicId: 'c3_uklad_oddechowy' }
-      ];
+
       const BIOLOGY_CLASSES = [
         {
           id: 'c1',
-          name: 'Klasa I — Chemizm, Cytologia & Metabolizm',
+          name: 'Klasa I — Chemizm, Cytologia & Metabolizm (12)',
           topics: [
-            { id: 'c1_chemizm', name: 'chemizm wstęp' },
+            { id: 'c1_chemizm', name: 'chemizm wstęp (pierwiastki, woda)' },
             { id: 'c1_cukry', name: 'cukry' },
             { id: 'c1_bialka', name: 'białka' },
             { id: 'c1_tluszcze', name: 'tłuszcze' },
@@ -400,7 +773,7 @@
         },
         {
           id: 'c2',
-          name: 'Klasa II — Systematyka, Botanika & Zoologia',
+          name: 'Klasa II — Systematyka, Botanika & Zoologia (9)',
           topics: [
             { id: 'c2_klasyfikacja', name: 'klasyfikacja organizmów' },
             { id: 'c2_wirusy', name: 'wirusy' },
@@ -415,7 +788,7 @@
         },
         {
           id: 'c3',
-          name: 'Klasa III — Anatomia & Fizjologia Człowieka',
+          name: 'Klasa III — Anatomia & Fizjologia Człowieka (12)',
           topics: [
             { id: 'c3_tkanki', name: 'tkanki zwierzęce' },
             { id: 'c3_powlokowy', name: 'układ powłokowy' },
@@ -433,11 +806,11 @@
         },
         {
           id: 'c4',
-          name: 'Klasa IV — Genetyka, Biotechnologia, Ewolucja & Ekologia',
+          name: 'Klasa IV — Genetyka, Biotechnologia, Ewolucja & Ekologia (7)',
           topics: [
             { id: 'c4_gen_mol', name: 'genetyka molekularna' },
-            { id: 'c4_gen_kl1', name: 'genetyka klasyczna cz. 1' },
-            { id: 'c4_gen_kl2', name: 'genetyka klasyczna cz. 2' },
+            { id: 'c4_gen_kl1', name: 'genetyka klasyczna cz. 1 (Mendel, AB0)' },
+            { id: 'c4_gen_kl2', name: 'genetyka klasyczna cz. 2 (sprzężenia, mapowanie, rodowody)' },
             { id: 'c4_zmiennosc', name: 'zmienność organizmów' },
             { id: 'c4_biotech', name: 'biotechnologia' },
             { id: 'c4_ewolucjonizm', name: 'ewolucjonizm' },
@@ -445,242 +818,977 @@
           ]
         }
       ];
+
       const MATH_GROUPS = [
         {
           id: 'm1',
-          name: 'Blok I — Algebra, Funkcje & Ciągi (Grudzień)',
+          name: 'Blok I — Liczby, Algebra, Funkcje & Ciągi (6)',
           topics: [
+            { id: 'm_liczby', name: 'Liczby rzeczywiste', sub: 'Potęgi, pierwiastki, logarytmy, procenty, przedziały.' },
+            { id: 'm_wyrazenia', name: 'Wyrażenia algebraiczne', sub: 'Wzory skróconego mnożenia, rozkład wielomianów.' },
             { id: 'm_rownania', name: 'Równania i nierówności', sub: 'Liniowe, kwadratowe, wielomianowe, wymierne, wartość bezwzględna.' },
-            { id: 'm_uklady', name: 'Układy równań', sub: 'Układy liniowe z dwiema niewiadomymi; oznaczone, nieoznaczone, sprzeczne.' },
-            { id: 'm_funkcje', name: 'Funkcje', sub: 'Liniowa, kwadratowa, wielomianowa, wymierna, wykładnicza i logarytmiczna; dziedzina, wykresy.' },
-            { id: 'm_ciagi', name: 'Ciągi', sub: 'Arytmetyczne i geometryczne, wzory ogólne, suma ciągu, procent składany.' }
+            { id: 'm_uklady', name: 'Układy równań', sub: 'Układy liniowe z dwiema niewiadomymi; oznaczone, sprzeczne.' },
+            { id: 'm_funkcje', name: 'Funkcje', sub: 'Liniowa, kwadratowa, wykładnicza, logarytmiczna; dziedzina, wykresy.' },
+            { id: 'm_ciagi', name: 'Ciągi', sub: 'Arytmetyczne i geometryczne, suma ciągu, procent składany.' }
           ]
         },
         {
           id: 'm2',
-          name: 'Blok II — Trygonometria & Geometria (Grudzień–Luty)',
+          name: 'Blok II — Trygonometria & Geometria (4)',
           topics: [
-            { id: 'm_tryg', name: 'Trygonometria', sub: 'Sin, cos, tg, miara łukowa, tożsamości i funkcje trygonometryczne.' },
-            { id: 'm_planim', name: 'Planimetria', sub: 'Trójkąty, czworokąty, koła, Pitagoras, podobieństwo, pola, okręgi.' },
-            { id: 'm_analit', name: 'Geometria analityczna', sub: 'Układ współrzędnych, prosta, równanie okręgu, wektory, odległość.' },
+            { id: 'm_tryg', name: 'Trygonometria', sub: 'Sin, cos, tg, jedynka trygonometryczna, kąty.' },
+            { id: 'm_planim', name: 'Planimetria', sub: 'Trójkąty, czworokąty, koła, Pitagoras, podobieństwo, pola.' },
+            { id: 'm_analit', name: 'Geometria analityczna', sub: 'Układ współrzędnych, prosta, równanie okręgu, odległość.' },
             { id: 'm_stereom', name: 'Stereometria', sub: 'Graniastosłupy, ostrosłupy, walce, stożki, kule; pola i objętości.' }
           ]
         },
         {
           id: 'm3',
-          name: 'Blok III — Kombinatoryka, Prawdopodobieństwo & Statystyka (Luty–Marzec)',
+          name: 'Blok III — Kombinatoryka, Prawdopodobieństwo & Statystyka (2)',
           topics: [
-            { id: 'm_kombinat', name: 'Kombinatoryka', sub: 'Reguła mnożenia i dodawania, permutacje, wariacje, kombinacje.' },
-            { id: 'm_prawdop', name: 'Prawdopodobieństwo i statystyka', sub: 'Klasyczne, zdarzenia, średnia, mediana, moda, tabele i wykresy.' }
+            { id: 'm_kombinat', name: 'Kombinatoryka', sub: 'Reguła mnożenia i dodawania, permutacje, kombinacje.' },
+            { id: 'm_prawdop', name: 'Prawdopodobieństwo i statystyka', sub: 'Prawdopodobieństwo klasyczne, średnia, mediana, moda.' }
           ]
         }
       ];
-      const LONG_TERM_PLAN = [
-        { id: 'lt_jan_1', month: 'Styczeń', weeks: 'Tydz. 1–2', title: 'Ekologia', mathTitle: 'Planimetria' },
-        { id: 'lt_feb_1', month: 'Luty', weeks: 'Tydz. 1–2', title: 'Rośliny & grzyby', mathTitle: 'Stereometria' },
-        { id: 'lt_mar_1', month: 'Marzec', weeks: 'Tydz. 1–2', title: 'Fizjologia roślin', mathTitle: 'Prawdopodobieństwo' },
-        { id: 'lt_apr_1', month: 'Kwiecień', weeks: 'Tydz. 1–4', title: 'Arkusze CKE BIO PR', mathTitle: 'Arkusze CKE MAT PP' }
+
+      const PDF_BACKLOG_META = [
+        { id: 'pdf_krw', label: 'Krwionośny 11–36.5' },
+        { id: 'pdf_odp', label: 'Odpornościowy 11–24' },
+        { id: 'pdf_mocz', label: 'Moczowy' },
+        { id: 'pdf_odd', label: 'Oddechowy 1–19' }
       ];
+
+      const SPORT_META = [
+        { id: 'swim', label: 'Basen (Czw 16:30)', target: 1, slotLabel: 'Basen' },
+        { id: 'run_long', label: 'Bieg długi dystans', target: 2, slotLabel: 'Bieg' },
+        { id: 'sprint', label: 'Sprint', target: 1, slotLabel: 'Sprint' },
+        { id: 'gym', label: 'Siłownia', target: 2, slotLabel: 'Siłka' }
+      ];
+
+      const PRESETS = [
+        { label: 'BIO 45m', mins: 45, mode: 'Biologia PR • Główny blok' },
+        { label: 'BIO 25m', mins: 25, mode: 'Biologia PR • Krótki blok' },
+        { label: 'MAT 30m', mins: 30, mode: 'Matematyka PP • Limit 30m' },
+        { label: 'MAT 45m', mins: 45, mode: 'Matematyka PP • Blok 45m' },
+        { label: 'Klucz CKE 10m', mins: 10, mode: 'Analiza klucza CKE + Zeszyt błędów' },
+        { label: 'Niska 15m', mins: 15, mode: 'Tryb niskiej energii' }
+      ];
+
       const STAGE_LABELS = { theory: 'Teoria', review: 'Powtórka', cke: 'Zadania CKE' };
       const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const uid = p => `${p}_${Math.random().toString(36).slice(2, 8)}`;
-      const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const getTodayDayId = () => (WEEKDAYS.find(w => w.jsDay === new Date().getDay()) || WEEKDAYS[0]).id;
 
-      function buildWeekTasks() {
+      function buildDefaultWeekTasks() {
         return {
           mon: [
-            { id: uid('t'), text: 'Start od Pn 28.12: układ nerwowy / synapsy (zadania CKE)', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Matma: pewniaki / równania (limit 30–45m)', cat: 'MAT', mins: 45, done: false }
+            { id: uid('t'), text: 'Biologia PR: główny blok (nowy temat / zadania CKE)', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Matematyka PP: pewniaki (twardy limit)', cat: 'MAT', mins: 30, done: false }
           ],
           tue: [
-            { id: uid('t'), text: 'Genetyka: 5 zadań bez klucza + 10m CKE', cat: 'BIO', mins: 60, done: false },
-            { id: uid('t'), text: 'Angielski: słownictwo i kolokacje maturalne', cat: 'ANG', mins: 20, done: false }
+            { id: uid('t'), text: 'Biologia PR: 5 zadań Zdarte Płyty + 10m klucz', cat: 'BIO', mins: 35, done: false }
           ],
           wed: [
-            { id: uid('t'), text: 'Korki BIO + basen', cat: 'SPORT', mins: 60, done: false }
+            { id: uid('t'), text: 'Matematyka PP: seria zadań z zaległego działu', cat: 'MAT', mins: 30, done: false }
           ],
           thu: [
-            { id: uid('t'), text: 'Zeszyt błędów CKE + powtórka', cat: 'BIO', mins: 45, done: false },
-            { id: uid('t'), text: 'Angielski: listening / reading (krótki test)', cat: 'ANG', mins: 25, done: false }
+            { id: uid('t'), text: 'Biologia PR: Zeszyt błędów + krótka powtórka', cat: 'BIO', mins: 30, done: false }
           ],
           fri: [
-            { id: uid('t'), text: 'Bitwa: arkusz/zadania BIO + MAT', cat: 'BIO', mins: 90, done: false },
-            { id: uid('t'), text: 'Angielski: wypowiedź pisemna / powtórka zwrotów', cat: 'ANG', mins: 30, done: false }
+            { id: uid('t'), text: 'Biologia PR: głębszy blok zadaniowy / arkusz', cat: 'BIO', mins: 60, done: false },
+            { id: uid('t'), text: 'Matematyka PP: nadrabianie działu', cat: 'MAT', mins: 45, done: false }
           ],
           sat: [
-            { id: uid('t'), text: 'RESET mentalny', cat: 'RESET', mins: 0, done: false }
+            { id: uid('t'), text: 'Opcjonalnie: Kartka 3 pytań na niedzielne korki BIO (15m) lub RESET', cat: 'RESET', mins: 15, done: false }
           ],
           sun: [
-            { id: uid('t'), text: 'Powtórka kl. I/III + start bloku', cat: 'BIO', mins: 45, done: false },
-            { id: uid('t'), text: 'Bieg', cat: 'SPORT', mins: 40, done: false }
+            { id: uid('t'), text: 'Po korkach BIO (9:00): 15m na Zeszyt błędów i wolna niedziela', cat: 'RESET', mins: 15, done: false }
           ]
         };
       }
 
-      function createDefault() {
-        const rescueWeeks = Object.fromEntries(RESCUE_WEEKS.map(w => [w.id, buildWeekTasks()]));
-        const standardWeeks = Object.fromEntries(LONG_TERM_PLAN.map(lt => [lt.id, buildWeekTasks()]));
-        const bioMap = {}; BIOLOGY_CLASSES.forEach(c => c.topics.forEach(t => { bioMap[t.id] = { theory: false, review: false, cke: false }; }));
-        const mathMap = {}; MATH_GROUPS.forEach(g => g.topics.forEach(t => { mathMap[t.id] = { theory: false, review: false, cke: false }; }));
+      function createDefaultState() {
+        const bioMap = {};
+        BIOLOGY_CLASSES.forEach(c => c.topics.forEach(t => { bioMap[t.id] = { theory: false, review: false, cke: false }; }));
+        const mathMap = {};
+        MATH_GROUPS.forEach(g => g.topics.forEach(t => { mathMap[t.id] = { theory: false, review: false, cke: false }; }));
         return {
-          activeTab: 'week', mode: 'rescue', activeRescueWeek: 'dec_w4', activeLongTermId: 'lt_jan_1',
-          mobileSelectedDay: 'mon', mobileShowAllDays: false, rescueWeeks, standardWeeks,
+          version: 4,
+          activeTab: 'today',
+          shieldMode: true,
+          selectedEnergy: 'medium',
+          selectedDayId: getTodayDayId(),
+          selectedTrapTag: '',
+          weekTasks: buildDefaultWeekTasks(),
+          sportLogs: { swim: [false], run_long: [false, false], sprint: [false], gym: [false, false] },
           pdfBacklog: { pdf_krw: false, pdf_odp: false, pdf_mocz: false, pdf_odd: false },
           tutorQuestions: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
-          errorNotebook: [], errorFilter: 'ALL', bioMap, mapFilter: 'all', mapSearch: '',
-          mathMap, mathFilter: 'all', mathSearch: '', habitRange: 7,
-          habits: [
-            { id: 'hab_voice', name: 'Teoria na głos', type: 'study' },
-            { id: 'hab_zdarte', name: 'Seria 5 zadań + 10m CKE', type: 'study' },
-            { id: 'hab_alarm', name: 'Rygor Budzika', type: 'study' },
-            { id: 'hab_sport', name: 'Trening', type: 'sport' }
-          ],
-          habitLogs: {}, zdarteSlots: [false, false, false, false, false]
+          errorNotebook: [],
+          errFilterSubj: 'ALL',
+          errFilterTag: 'ALL',
+          errSearch: '',
+          bioMap,
+          bioFilter: 'all',
+          bioSearch: '',
+          mathMap,
+          mathFilter: 'all',
+          mathSearch: '',
+          zdarteSlots: [false, false, false, false, false]
         };
       }
 
-      let state = (() => {
-        try { return { ...createDefault(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-        catch { return createDefault(); }
-      })();
-      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
-      const toast = msg => {
-        const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
-        document.getElementById('toast-stack').appendChild(el); setTimeout(() => el.remove(), 2600);
-      };
-      const activeWeek = () => state.mode === 'rescue' ? state.rescueWeeks[state.activeRescueWeek] : state.standardWeeks[state.activeLongTermId];
+      function normalizeState(raw) {
+        const def = createDefaultState();
+        if (!raw || typeof raw !== 'object') return def;
+        const out = { ...def, ...raw };
 
-      let timer = { sec: 45*60, total: 45*60, running: false, id: null, meta: null, open: false };
-      const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        // Deep merge maps so no topic is ever missing
+        out.bioMap = { ...def.bioMap };
+        if (raw.bioMap && typeof raw.bioMap === 'object') {
+          Object.keys(def.bioMap).forEach(k => {
+            if (raw.bioMap[k]) out.bioMap[k] = { ...def.bioMap[k], ...raw.bioMap[k] };
+          });
+        }
+        out.mathMap = { ...def.mathMap };
+        if (raw.mathMap && typeof raw.mathMap === 'object') {
+          Object.keys(def.mathMap).forEach(k => {
+            if (raw.mathMap[k]) out.mathMap[k] = { ...def.mathMap[k], ...raw.mathMap[k] };
+          });
+        }
+        out.pdfBacklog = { ...def.pdfBacklog, ...(raw.pdfBacklog || {}) };
+        out.sportLogs = { ...def.sportLogs, ...(raw.sportLogs || {}) };
+        if (!Array.isArray(out.tutorQuestions) || out.tutorQuestions.length !== 3) out.tutorQuestions = def.tutorQuestions;
+        if (!Array.isArray(out.errorNotebook)) out.errorNotebook = [];
+        out.errorNotebook = out.errorNotebook.map(e => ({
+          id: e.id || uid('e'),
+          subject: e.subject || 'BIO',
+          topic: e.topic || 'Ogólny',
+          mistake: e.mistake || '',
+          cke: e.cke || '',
+          tag: e.tag || '',
+          reps: Number(e.reps) || 0,
+          date: e.date || dateKey()
+        }));
+        if (!Array.isArray(out.zdarteSlots) || out.zdarteSlots.length !== 5) out.zdarteSlots = def.zdarteSlots;
+        out.weekTasks = { ...def.weekTasks, ...(raw.weekTasks || {}) };
+        WEEKDAYS.forEach(d => { if (!Array.isArray(out.weekTasks[d.id])) out.weekTasks[d.id] = def.weekTasks[d.id]; });
+        if (!WEEKDAYS.some(w => w.id === out.selectedDayId)) out.selectedDayId = getTodayDayId();
+        return out;
+      }
+
+      function loadState() {
+        try {
+          const savedV4 = localStorage.getItem(STORAGE_KEY);
+          if (savedV4) return normalizeState(JSON.parse(savedV4));
+          const legacy = localStorage.getItem(LEGACY_KEY);
+          if (legacy) {
+            const parsedLegacy = JSON.parse(legacy);
+            const migrated = normalizeState({
+              bioMap: parsedLegacy.bioMap,
+              mathMap: parsedLegacy.mathMap,
+              pdfBacklog: parsedLegacy.pdfBacklog,
+              tutorQuestions: parsedLegacy.tutorQuestions,
+              errorNotebook: parsedLegacy.errorNotebook,
+              zdarteSlots: parsedLegacy.zdarteSlots
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch {}
+        return createDefaultState();
+      }
+
+      let state = loadState();
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+
+      const toast = msg => {
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        document.getElementById('toast-stack').appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      };
+
+      // Timer (Rygor Budzika)
+      let timer = { sec: 45 * 60, total: 45 * 60, running: false, id: null, label: 'Wybierz preset lub uruchom blok z „1 Okna na dziś”', mode: 'Rygor Budzika', taskRef: null, open: false };
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
       function chime() {
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const o = ctx.createOscillator(); const g = ctx.createGain();
-          o.frequency.value = 660; g.gain.value = 0.14; o.connect(g); g.connect(ctx.destination);
-          o.start(); o.stop(ctx.currentTime + 0.45);
+          [660, 880].forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.frequency.value = freq;
+            g.gain.value = 0.14;
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(ctx.currentTime + idx * 0.22);
+            o.stop(ctx.currentTime + idx * 0.22 + 0.2);
+          });
         } catch {}
       }
 
-      function renderAll() {
-        const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        document.getElementById('cd-stan-zero').textContent = `${Math.max(0, Math.round((new Date(2026,11,31)-today)/86400000))} dni`;
-        document.getElementById('cd-matura').textContent = `${Math.max(0, Math.round((new Date(2027,4,10)-today)/86400000))} dni`;
-        document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
-        document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${state.activeTab}`));
-        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
-
-        const wk = activeWeek();
-        let total = 0, done = 0, mins = 0, dMins = 0;
-        const dayBars = WEEKDAYS.map(d => {
-          const list = wk[d.id] || [];
-          let pM = 0, cM = 0;
-          list.forEach(t => { total++; mins += t.mins; pM += t.mins; if (t.done) { done++; dMins += t.mins; cM += t.mins; } });
-          return { ...d, pM, cM };
-        });
-        document.getElementById('activity-total-mins').textContent = `${dMins} / ${mins}m`;
-        const maxM = Math.max(60, ...dayBars.map(x => x.pM));
-        document.getElementById('activity-bar-svg-wrap').innerHTML = `<svg viewBox="0 0 280 96" width="100%" height="96">${dayBars.map((b,i)=>{
-          const h = Math.max(4, Math.round((b.pM/maxM)*70)); const ch = b.cM?Math.max(5,Math.round((b.cM/maxM)*70)):0;
-          return `<rect x="${i*40+6}" y="${74-h}" width="24" height="${h}" rx="5" fill="rgba(255,255,255,0.08)"/><rect x="${i*40+6}" y="${74-ch}" width="24" height="${ch}" rx="5" fill="${b.color}"/><text x="${i*40+18}" y="90" text-anchor="middle" fill="#94A3B8" font-size="9">${b.short}</text>`;
-        }).join('')}</svg>`;
-
-        const pct = total ? Math.round((done/total)*100) : 0;
-        const circ = 2 * Math.PI * 34;
-        document.getElementById('week-ring-svg-wrap').innerHTML = `<svg width="82" height="82" viewBox="0 0 82 82"><circle cx="41" cy="41" r="34" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"/><circle cx="41" cy="41" r="34" fill="none" stroke="#06B6D4" stroke-width="7" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pct/100)}" transform="rotate(-90 41 41)"/></svg>`;
-        document.getElementById('week-ring-pct').textContent = `${pct}%`;
-        document.getElementById('week-ring-badge').textContent = `${done}/${total}`;
-        document.getElementById('week-ring-tasks').textContent = `${done} z ${total} zadań`;
-        document.getElementById('week-ring-mins').textContent = `${dMins} z ${mins} min`;
-
-        const pdfDone = PDF_BACKLOG_META.filter(p => state.pdfBacklog[p.id]).length;
-        document.getElementById('pdf-progress-label').textContent = `${pdfDone}/4`;
-        document.getElementById('pdf-progress-bar').style.width = `${pdfDone*25}%`;
-        document.getElementById('pdf-chips-container').innerHTML = PDF_BACKLOG_META.map(p => `<button class="pdf-chip ${state.pdfBacklog[p.id]?'done':''}" data-pdf="${p.id}">${state.pdfBacklog[p.id]?'✓ ':' '}${esc(p.label)}</button>`).join('');
-        document.getElementById('sport-counters-container').innerHTML = ['Siłownia','Bieg','Basen'].map(s => `<div class="sport-row-top"><span>${s}</span><strong>${wk.thu?.some(t=>t.done&&t.text.toLowerCase().includes(s.toLowerCase().slice(0,4)))?'1':'0'}</strong></div>`).join('');
-
-        const meta = RESCUE_WEEKS.find(w => w.id === state.activeRescueWeek) || RESCUE_WEEKS[3];
-        document.getElementById('week-context-panel').innerHTML = state.mode === 'rescue'
-          ? `<div class="mode-banner rescue"><span><strong>Tryb Ratunkowy</strong> — start od poniedziałku 28.12, stan na zero 31.12.</span><div class="week-pills">${RESCUE_WEEKS.map(w=>`<button class="week-pill ${w.id===state.activeRescueWeek?'active':''}" data-wk="${w.id}"><span style="font-size:0.7rem;color:var(--text-muted)">${w.dates}</span><span style="font-weight:700">${esc(w.title)}</span></button>`).join('')}</div></div><div class="week-scope-box"><div class="scope-item"><span class="scope-item-label">Biologia</span><p>${esc(meta.main)}</p></div><div class="scope-item"><span class="scope-item-label">Matematyka</span><p>${esc(meta.math)}</p></div></div>`
-          : `<div class="mode-banner standard"><span><strong>Tryb Standardowy</strong> — wolny weekend.</span></div>`;
-
-        document.getElementById('mobile-day-bar').innerHTML = WEEKDAYS.map(d => `<button class="mobile-day-btn ${!state.mobileShowAllDays&&state.mobileSelectedDay===d.id?'active':''}" data-mday="${d.id}">${d.short}</button>`).join('') + `<button class="mobile-day-btn ${state.mobileShowAllDays?'active':''}" data-mall="1">7D</button>`;
-
-        document.getElementById('planner-grid').classList.toggle('show-all-days', state.mobileShowAllDays);
-        document.getElementById('planner-grid').innerHTML = WEEKDAYS.map(d => {
-          const list = wk[d.id] || [];
-          return `<article class="day-col ${d.id==='mon'?'is-today':''} ${state.mobileSelectedDay===d.id?'mobile-active':''}">
-            <div class="day-header"><span style="font-weight:800;color:${d.color}">${d.short}</span>${d.id==='mon'?'<span class="today-pill">Start 28.12</span>':''}</div>
-            <div class="tasks-list">${list.map(t=>`<div class="task-item ${t.done?'done':''}" data-day="${d.id}" data-id="${t.id}"><div class="task-top"><button class="task-checkbox" data-act="toggle">${t.done?'✓':''}</button><div class="task-text">${esc(t.text)}</div></div><div class="task-bottom"><span class="tag tag-${t.cat}">${t.cat}</span><div class="row"><span class="task-mins tabular">${t.mins}m</span><button class="task-btn play" data-act="play">▶</button><button class="task-btn" data-act="del">×</button></div></div></div>`).join('')}</div>
-            <button class="add-task-trigger" data-add="${d.id}">+ Dodaj zadanie</button>
-          </article>`;
-        }).join('');
-
-        document.getElementById('tutor-slots-container').innerHTML = state.tutorQuestions.map((q,i)=>`<div class="tutor-slot ${q.done?'done':''}"><span class="tutor-num">${i+1}</span><textarea class="tutor-input" data-tidx="${i}" rows="2" placeholder="Pytanie ${i+1}...">${esc(q.text)}</textarea><button class="task-checkbox" data-tdone="${i}">${q.done?'✓':''}</button></div>`).join('');
-
-        const allBio = BIOLOGY_CLASSES.flatMap(c => c.topics.map(t => t.name));
-        document.getElementById('err-topic-select').innerHTML = allBio.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
-        document.getElementById('error-list-container').innerHTML = state.errorNotebook.map(e => `<div class="error-item"><div class="error-item-head"><span class="error-topic-pill">${esc(e.topic)}</span><span class="card-meta">${esc(e.date)}</span></div><div class="card-meta">Błąd: ${esc(e.mistake)}</div><div style="color:var(--tag-bio-fg);font-size:0.8rem;">Klucz: ${esc(e.cke)}</div></div>`).join('');
-
-        document.getElementById('biology-classes-grid').innerHTML = BIOLOGY_CLASSES.map(c => `<article class="class-card"><div class="card-header"><h3 class="card-title">${esc(c.name)}</h3></div><div class="topic-list">${c.topics.map(t=>{const st=state.bioMap[t.id]||{};return`<div class="topic-row"><span>${esc(t.name)}</span><div class="stage-pills">${['theory','review','cke'].map(k=>`<button class="stage-btn ${st[k]?'on-'+k:''}" data-bio="${t.id}:${k}">${STAGE_LABELS[k]}</button>`).join('')}</div></div>`;}).join('')}</div></article>`).join('');
-        document.getElementById('longterm-plan-grid').innerHTML = LONG_TERM_PLAN.map(lt => `<div class="lt-block"><strong>${esc(lt.month)} (${lt.weeks})</strong><span>${esc(lt.title)}</span><button class="lt-set-btn" data-lt="${lt.id}">Ustaw jako temat tygodnia</button></div>`).join('');
-
-        document.getElementById('math-classes-grid').innerHTML = MATH_GROUPS.map(g => `<article class="class-card"><div class="card-header"><h3 class="card-title">${esc(g.name)}</h3></div><div class="topic-list">${g.topics.map(t=>{const st=state.mathMap[t.id]||{};return`<div class="topic-row"><div><div>${esc(t.name)}</div><div class="card-meta">${esc(t.sub)}</div></div><div class="stage-pills">${['theory','review','cke'].map(k=>`<button class="stage-btn ${st[k]?'on-'+k:''}" data-math="${t.id}:${k}">${STAGE_LABELS[k]}</button>`).join('')}</div></div>`;}).join('')}</div></article>`).join('');
-        document.getElementById('math-plan-grid').innerHTML = LONG_TERM_PLAN.map(lt => `<div class="lt-block"><strong>${esc(lt.month)}</strong><span>${esc(lt.mathTitle)}</span></div>`).join('');
-
-        const keys = Array.from({length: state.habitRange}, (_,i) => dateKey(new Date(Date.now() - (state.habitRange-1-i)*86400000)));
-        document.getElementById('habits-kpi-grid').innerHTML = `<div class="kpi-card"><span class="card-meta">Nawyki</span><div class="kpi-value">${state.habits.length}</div></div><div class="kpi-card"><span class="card-meta">Zakres</span><div class="kpi-value">${state.habitRange}d</div></div><div class="kpi-card"><span class="card-meta">Start</span><div class="kpi-value">Pn 28.12</div></div><div class="kpi-card"><span class="card-meta">RESET</span><div class="kpi-value">ON</div></div>`;
-        document.getElementById('habit-matrix-table').innerHTML = `<thead><tr><th>Nawyk</th>${keys.map(k=>`<th>${k.slice(5)}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h=>`<tr><td style="text-align:left">${esc(h.name)}</td>${keys.map(k=>{const isSun=new Date(k).getDay()===0&&h.type==='study';if(isSun)return`<td><span class="habit-reset-badge">RESET</span></td>`;const on=Boolean(state.habitLogs[k]?.[h.id]);return`<td><button class="habit-cell-btn ${on?'done':''}" data-h="${h.id}|${k}">${on?'✓':''}</button></td>`;}).join('')}</tr>`).join('')}</tbody>`;
-
-        document.getElementById('exec-timer-display').textContent = fmt(timer.sec);
-        document.getElementById('exec-btn-toggle').textContent = timer.running ? '❚❚ Pauza' : '▶ Start';
-        document.getElementById('exec-drawer').classList.toggle('open', timer.open);
-        document.getElementById('exec-preset-grid').innerHTML = [15,25,30,45,60,90].map(m=>`<button class="btn-secondary" data-min="${m}">${m}m</button>`).join('');
-        document.getElementById('zdarte-slots-grid').innerHTML = state.zdarteSlots.map((on,i)=>`<button class="zdarte-slot ${on?'checked':''}" data-z="${i}">${on?'✓':' '} Zad ${i+1}</button>`).join('');
+      function stopTimerInterval() {
+        if (timer.id) { clearInterval(timer.id); timer.id = null; }
+        timer.running = false;
       }
 
-      document.addEventListener('click', e => {
-        const tBtn = e.target.closest('.nav-tab'); if (tBtn) { state.activeTab = tBtn.dataset.tab; save(); return renderAll(); }
-        const mBtn = e.target.closest('[data-mode]'); if (mBtn) { state.mode = mBtn.dataset.mode; save(); return renderAll(); }
-        const wkBtn = e.target.closest('[data-wk]'); if (wkBtn) { state.activeRescueWeek = wkBtn.dataset.wk; save(); return renderAll(); }
-        const pdfBtn = e.target.closest('[data-pdf]'); if (pdfBtn) { state.pdfBacklog[pdfBtn.dataset.pdf] = !state.pdfBacklog[pdfBtn.dataset.pdf]; save(); return renderAll(); }
-        const mDay = e.target.closest('[data-mday]'); if (mDay) { state.mobileShowAllDays = false; state.mobileSelectedDay = mDay.dataset.mday; return renderAll(); }
-        if (e.target.closest('[data-mall]')) { state.mobileShowAllDays = !state.mobileShowAllDays; return renderAll(); }
-        const addBtn = e.target.closest('[data-add]'); if (addBtn) { const txt = prompt('Nowe zadanie:'); if (txt) { activeWeek()[addBtn.dataset.add].push({ id: uid('t'), text: txt, cat: 'BIO', mins: 30, done: false }); save(); renderAll(); } return; }
-        const act = e.target.closest('[data-act]');
-        if (act) {
-          const card = act.closest('.task-item'); const list = activeWeek()[card.dataset.day]; const i = list.findIndex(x => x.id === card.dataset.id);
-          if (act.dataset.act === 'toggle') list[i].done = !list[i].done;
-          if (act.dataset.act === 'del') list.splice(i, 1);
-          if (act.dataset.act === 'play') { clearInterval(timer.id); timer.running = true; timer.total = (list[i].mins||15)*60; timer.sec = timer.total; timer.meta = list[i]; timer.id = setInterval(()=>{ if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();document.getElementById('exec-alert-banner').classList.add('visible');} renderAll(); },1000); }
-          save(); return renderAll();
+      function startTimer(mins, label, mode, taskRef = null) {
+        stopTimerInterval();
+        timer.total = Math.max(1, mins) * 60;
+        timer.sec = timer.total;
+        timer.label = label;
+        timer.mode = mode;
+        timer.taskRef = taskRef;
+        document.getElementById('exec-alert-banner').classList.remove('visible');
+        resumeTimer();
+      }
+
+      function resumeTimer() {
+        if (timer.running) return;
+        timer.running = true;
+        timer.id = setInterval(() => {
+          timer.sec--;
+          if (timer.sec <= 0) {
+            timer.sec = 0;
+            stopTimerInterval();
+            chime();
+            document.getElementById('exec-alert-text').textContent = `Koniec sesji (${timer.label}) — Rygor Budzika!`;
+            document.getElementById('exec-alert-mark-done').style.display = timer.taskRef ? 'inline-flex' : 'none';
+            document.getElementById('exec-alert-banner').classList.add('visible');
+          }
+          renderTimerOnly();
+        }, 1000);
+        renderTimerOnly();
+      }
+
+      function renderTimerOnly() {
+        document.getElementById('exec-timer-display').textContent = fmt(timer.sec);
+        document.getElementById('exec-mode-label').textContent = timer.mode;
+        document.getElementById('exec-active-task-label').textContent = timer.label;
+        document.getElementById('exec-btn-toggle').textContent = timer.running ? '❚❚ Pauza' : '▶ Start';
+        document.getElementById('exec-drawer').classList.toggle('open', timer.open);
+      }
+
+      // Energy logic for "1 okno na dziś"
+      function getEnergyRecommendation(dayId, energy) {
+        const day = WEEKDAYS.find(w => w.id === dayId) || WEEKDAYS[0];
+        const fixedNote = day.fixed.length
+          ? `W grafiku na ${day.label.toLowerCase()}: ${day.fixed.map(f => `${f.time} ${f.text}`).join(' • ')}.`
+          : `${day.label} to czysty dzień bez stałych korków — masz pełne okno.`;
+
+        if (energy === 'low') {
+          if (day.id === 'sat') {
+            return {
+              title: 'Kartka 3 pytań przed niedzielnymi korkami BIO (15 min)',
+              desc: 'Sobota jest dniem lekkim. Spisz 3 konkretne mechanizmy lub zadania z tygodnia, o które zapytasz jutro o 9:00, albo zrób bezkarny RESET.',
+              note: fixedNote,
+              actions: [
+                { label: '▶ Start 15m: Kartka 3 pytań', mins: 15, mode: 'Niska energia • Przygotowanie do korków', style: 'btn-primary' },
+                { label: '▶ 10m: Zeszyt błędów', mins: 10, mode: 'Niska energia • Zeszyt błędów', style: 'btn-secondary' }
+              ]
+            };
+          }
+          if (day.id === 'sun') {
+            return {
+              title: 'Po korkach o 9:00 — 15 min porządku i wolna niedziela',
+              desc: 'Zapisz 1–2 pułapki z porannych korepetycji w Zeszycie błędów i zamknij biurko. Niedziela jest chroniona jako RESET.',
+              note: fixedNote,
+              actions: [
+                { label: '▶ Start 15m: Podsumowanie korków', mins: 15, mode: 'Niedziela • Po korepetycjach', style: 'btn-primary' }
+              ]
+            };
+          }
+          return {
+            title: 'Tryb podtrzymania — Zeszyt błędów CKE (15 min)',
+            desc: 'Zero nowego, ciężkiego materiału. Przejrzyj 3 zapisane pułapki w Zeszycie błędów (kliknij „Powtórzone +1”) i dopisz 1 zaległy błąd.',
+            note: fixedNote + (day.capacity === 'busy' ? ' Jeśli jest po 21:30 — zrób tylko 5 minut i idź spać.' : ''),
+            actions: [
+              { label: '▶ Start 15m: Zeszyt błędów', mins: 15, mode: 'Niska energia • Zeszyt błędów', style: 'btn-primary' },
+              { label: '▶ 5m przed snem', mins: 5, mode: 'Tryb 5 min przed snem', style: 'btn-secondary' }
+            ]
+          };
         }
-        const td = e.target.closest('[data-tdone]'); if (td) { state.tutorQuestions[td.dataset.tdone].done = !state.tutorQuestions[td.dataset.tdone].done; save(); return renderAll(); }
-        const bio = e.target.closest('[data-bio]'); if (bio) { const [id,k]=bio.dataset.bio.split(':'); state.bioMap[id][k]=!state.bioMap[id][k]; save(); return renderAll(); }
-        const math = e.target.closest('[data-math]'); if (math) { const [id,k]=math.dataset.math.split(':'); state.mathMap[id][k]=!state.mathMap[id][k]; save(); return renderAll(); }
-        const lt = e.target.closest('[data-lt]'); if (lt) { state.activeLongTermId = lt.dataset.lt; state.mode='standard'; state.activeTab='week'; save(); return renderAll(); }
-        const hb = e.target.closest('[data-h]'); if (hb) { const [h,k]=hb.dataset.h.split('|'); state.habitLogs[k]=state.habitLogs[k]||{}; state.habitLogs[k][h]=!state.habitLogs[k][h]; save(); return renderAll(); }
-        const minBtn = e.target.closest('[data-min]'); if (minBtn) { clearInterval(timer.id); timer.running=false; timer.total=minBtn.dataset.min*60; timer.sec=timer.total; return renderAll(); }
-        const zBtn = e.target.closest('[data-z]'); if (zBtn) { const i=zBtn.dataset.z; state.zdarteSlots[i]=!state.zdarteSlots[i]; if(state.zdarteSlots.every(Boolean)){timer.total=10*60;timer.sec=600;timer.running=true;clearInterval(timer.id);timer.id=setInterval(()=>{if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();}renderAll();},1000);toast('5/5! Start 10m CKE');} save(); return renderAll(); }
+
+        if (energy === 'medium') {
+          if (day.id === 'sat' || day.id === 'sun') {
+            return {
+              title: 'Weekend — lekka powtórka (opcjonalnie 25–30 min)',
+              desc: 'W weekend nie musisz robić pełnego bloku. Jeśli masz ochotę, wybierz jedną krótką serię zadań z BIO albo 30 min pewniaków z MAT.',
+              note: fixedNote,
+              actions: [
+                { label: '▶ BIO 25m: Krótka seria', mins: 25, mode: 'Weekend • Lekka Biologia', style: 'btn-emerald' },
+                { label: '▶ MAT 30m: Pewniaki', mins: 30, mode: 'Weekend • Matma 30m', style: 'btn-violet' }
+              ]
+            };
+          }
+          const isBusy = day.capacity === 'busy';
+          return {
+            title: isBusy
+              ? 'Dzień z zajęciami — 1 krótki, domknięty blok (30 min)'
+              : 'Tryb egzekucji — Zdarte Płyty BIO lub Matma 30m',
+            desc: 'Nie mieszaj Biologii z Matmą w jednym stoperze. Wybierz jeden tor: 5 zadań BIO bez zaglądania do klucza (potem 10m CKE) ALBO twarde 30 minut Matmy PP.',
+            note: fixedNote,
+            actions: [
+              { label: '▶ BIO 35m: Zdarte Płyty (5 zad.)', mins: 35, mode: 'Biologia PR • Zdarte Płyty', style: 'btn-emerald' },
+              { label: '▶ MAT 30m: Pewniaki PP', mins: 30, mode: 'Matematyka PP • Twardy limit 30m', style: 'btn-violet' },
+              { label: '▶ Klucz CKE 10m', mins: 10, mode: 'Analiza klucza CKE', style: 'btn-secondary' }
+            ]
+          };
+        }
+
+        // High energy
+        if (day.id === 'sat' || day.id === 'sun') {
+          return {
+            title: 'Masz wysoką energię w weekend — nie spal się na poniedziałek',
+            desc: 'Sobota i niedziela są domyślnie lekkie. Jeśli naprawdę chcesz coś pchnąć, ogranicz się do 1 czystego bloku 45 min (BIO albo MAT) i odpocznij.',
+            note: fixedNote,
+            actions: [
+              { label: '▶ BIO 45m: Jeden blok', mins: 45, mode: 'Weekend • Biologia 45m', style: 'btn-emerald' },
+              { label: '▶ MAT 45m: Nadrabianie', mins: 45, mode: 'Weekend • Matematyka 45m', style: 'btn-violet' }
+            ]
+          };
+        }
+        if (day.capacity === 'busy') {
+          return {
+            title: 'Wysoka energia, ale masz stałe zajęcia — blok 45 min',
+            desc: 'Dziś masz stały punkt w grafiku, więc zamiast 75-minutowego maratonu zrób jeden bardzo konkretny blok 45 min i zakończ wpisem do Zeszytu błędów.',
+            note: fixedNote,
+            actions: [
+              { label: '▶ BIO 45m: Nowy temat / CKE', mins: 45, mode: 'Biologia PR • Wysoka energia', style: 'btn-emerald' },
+              { label: '▶ MAT 45m: Głęboki dział', mins: 45, mode: 'Matematyka PP • Wysoka energia', style: 'btn-violet' }
+            ]
+          };
+        }
+        return {
+          title: 'Pełne okno (Pon / Pt) — głęboka praca 60–75 min',
+          desc: 'Najlepszy dzień na przepchnięcie nowego tematu z Klasy IV/II (krzyżówki, doświadczenia, „wykaż związek”) albo mocny blok nadrabiania Matematyki PP.',
+          note: fixedNote,
+          actions: [
+            { label: '▶ BIO 60m: Głęboka praca', mins: 60, mode: 'Biologia PR • Głęboka praca', style: 'btn-emerald' },
+            { label: '▶ MAT 45m: Zaległy dział', mins: 45, mode: 'Matematyka PP • Głęboka praca', style: 'btn-violet' },
+            { label: '▶ BIO 75m: Pełny arkusz / blok', mins: 75, mode: 'Biologia PR • Blok 75m', style: 'btn-secondary' }
+          ]
+        };
+      }
+
+      function getTopicStatus(st) {
+        const count = (st.theory ? 1 : 0) + (st.review ? 1 : 0) + (st.cke ? 1 : 0);
+        if (count === 0) return { cls: 'st-none', label: 'Do ruszenia' };
+        if (count === 1) return { cls: 'st-started', label: 'Ruszane' };
+        if (count === 2) return { cls: 'st-progress', label: 'W trakcie' };
+        return { cls: 'st-done', label: 'Domknięte pod CKE' };
+      }
+
+      function populateErrorTopics() {
+        const subj = document.getElementById('err-subject-select').value;
+        const topics = subj === 'BIO'
+          ? BIOLOGY_CLASSES.flatMap(c => c.topics.map(t => t.name))
+          : MATH_GROUPS.flatMap(g => g.topics.map(t => t.name));
+        document.getElementById('err-topic-select').innerHTML = topics.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      }
+
+      function renderAll() {
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const daysToMatura = Math.max(0, Math.round((new Date(2027, 4, 10) - todayMidnight) / 86400000));
+        const realTodayObj = WEEKDAYS.find(w => w.jsDay === now.getDay()) || WEEKDAYS[0];
+
+        document.getElementById('cd-matura').textContent = `${daysToMatura} dni`;
+        document.getElementById('header-today-label').textContent =
+          `${realTodayObj.label}, ${now.toLocaleDateString('pl-PL', { day: '2-digit', month: 'long', year: 'numeric' })} • Spokojna egzekucja bez sztywnych dat`;
+        document.getElementById('header-today-schedule').textContent = realTodayObj.fixed.length
+          ? realTodayObj.fixed.map(f => `${f.time} ${f.text}`).join(' • ')
+          : 'Brak stałych korków — czyste okno';
+
+        // Tabs & Shield
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${state.activeTab}`));
+        const shieldBtn = document.getElementById('btn-shield-toggle');
+        shieldBtn.classList.toggle('shield-on', state.shieldMode);
+        shieldBtn.textContent = state.shieldMode ? '🛡 Tarcza (%): WŁ' : '🛡 Tarcza (%): WYŁ';
+
+        // VIEW 1: 1 OKNO NA DZIŚ
+        const daySelect = document.getElementById('today-day-select');
+        daySelect.innerHTML = WEEKDAYS.map(w => `<option value="${w.id}" ${w.id === state.selectedDayId ? 'selected' : ''}>${w.label}${w.id === realTodayObj.id ? ' (Dziś)' : ''}</option>`).join('');
+
+        document.querySelectorAll('[data-energy]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.energy === state.selectedEnergy);
+        });
+
+        const rec = getEnergyRecommendation(state.selectedDayId, state.selectedEnergy);
+        document.getElementById('today-block-container').innerHTML = `
+          <div class="today-block-head">
+            <div class="today-block-title">${esc(rec.title)}</div>
+          </div>
+          <p class="today-block-desc">${esc(rec.desc)}</p>
+          <div class="today-alert">${esc(rec.note)}</div>
+          <div class="row">
+            ${rec.actions.map((a, idx) => `<button class="${a.style}" data-rec-act="${idx}">${esc(a.label)}</button>`).join('')}
+          </div>
+        `;
+        document.querySelectorAll('[data-rec-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const a = rec.actions[Number(btn.dataset.recAct)];
+            startTimer(a.mins, a.label.replace(/^▶\s*/, ''), a.mode);
+            toast(`Start stopera: ${a.mins} min`);
+          });
+        });
+
+        // Tutor card (Sunday 9:00)
+        document.getElementById('tutor-slots-container').innerHTML = state.tutorQuestions.map((q, i) => `
+          <div class="tutor-slot ${q.done ? 'done' : ''}">
+            <span class="tutor-num">${i + 1}</span>
+            <textarea class="tutor-input" data-tidx="${i}" rows="2" placeholder="Pytanie ${i + 1} na niedzielne korki BIO (9:00)...">${esc(q.text)}</textarea>
+            <button class="check-box ${q.done ? 'checked' : ''}" data-tdone="${i}" aria-label="Oznacz pytanie jako omówione">${q.done ? '✓' : ''}</button>
+          </div>
+        `).join('');
+
+        // Zeszyt błędów CKE
+        document.getElementById('trap-chips-container').innerHTML = TRAP_TAGS.map(t => `
+          <button type="button" class="trap-chip ${state.selectedTrapTag === t.id ? 'active' : ''}" data-trap="${t.id}">${esc(t.label)}</button>
+        `).join('');
+
+        const activeTagObj = TRAP_TAGS.find(t => t.id === state.selectedTrapTag);
+        const hintBox = document.getElementById('trap-hint-box');
+        if (activeTagObj) {
+          hintBox.textContent = `Podpowiedź klucza CKE (${activeTagObj.label}): ${activeTagObj.hint}`;
+          hintBox.classList.add('visible');
+          document.getElementById('selected-tag-label').textContent = `Tag: ${activeTagObj.label}`;
+        } else {
+          hintBox.classList.remove('visible');
+          document.getElementById('selected-tag-label').textContent = 'Tag: brak (kliknij chip wyżej, aby dodać)';
+        }
+
+        const filterTagSelect = document.getElementById('error-filter-tag');
+        filterTagSelect.innerHTML = `<option value="ALL">Wszystkie tagi</option>` +
+          TRAP_TAGS.map(t => `<option value="${t.id}" ${state.errFilterTag === t.id ? 'selected' : ''}>${esc(t.label)}</option>`).join('');
+        document.getElementById('error-filter-subject').value = state.errFilterSubj;
+        document.getElementById('error-search-input').value = state.errSearch;
+
+        const qErr = state.errSearch.trim().toLowerCase();
+        const filteredErrors = state.errorNotebook.filter(e => {
+          if (state.errFilterSubj !== 'ALL' && e.subject !== state.errFilterSubj) return false;
+          if (state.errFilterTag !== 'ALL' && e.tag !== state.errFilterTag) return false;
+          if (qErr && !(`${e.topic} ${e.mistake} ${e.cke}`.toLowerCase().includes(qErr))) return false;
+          return true;
+        });
+
+        document.getElementById('error-count-badge').textContent = `${state.errorNotebook.length} wpisów`;
+        document.getElementById('error-list-container').innerHTML = filteredErrors.length
+          ? filteredErrors.map(e => {
+              const tagObj = TRAP_TAGS.find(t => t.id === e.tag);
+              return `
+                <div class="error-item">
+                  <div class="error-item-head">
+                    <div class="row" style="gap:5px;">
+                      <span class="tag tag-${e.subject}">${e.subject}</span>
+                      <span class="error-topic-pill">${esc(e.topic)}</span>
+                      ${tagObj ? `<span class="error-tag-pill">${esc(tagObj.label)}</span>` : ''}
+                    </div>
+                    <div class="row" style="gap:6px;">
+                      <button class="rep-btn" data-err-rep="${e.id}">Powtórzone (${e.reps}) +1</button>
+                      <button class="task-btn" data-err-del="${e.id}" title="Usuń wpis">×</button>
+                    </div>
+                  </div>
+                  <div style="font-size:0.81rem;color:#FDA4AF;"><strong>Błąd:</strong> ${esc(e.mistake)}</div>
+                  <div style="font-size:0.81rem;color:var(--tag-bio-fg);"><strong>Klucz CKE:</strong> ${esc(e.cke)}</div>
+                  <div class="card-meta" style="font-size:0.7rem;">Dodano: ${esc(e.date)}</div>
+                </div>
+              `;
+            }).join('')
+          : `<div class="card-meta" style="text-align:center;padding:18px 8px;">Brak wpisów dla obecnego filtra. Dodaj pierwszą pułapkę CKE wyżej.</div>`;
+
+        // VIEW 2: MAPA BIOLOGII
+        renderSubjectMap({
+          groups: BIOLOGY_CLASSES,
+          mapObj: state.bioMap,
+          filter: state.bioFilter,
+          search: state.bioSearch,
+          gridId: 'biology-classes-grid',
+          summaryId: 'bio-map-summary',
+          pctId: 'bio-map-pct',
+          barWrapId: 'bio-map-bar-wrap',
+          barId: 'bio-map-bar',
+          dataAttr: 'data-bio',
+          filterAttr: 'data-bio-filter'
+        });
+        document.getElementById('bio-search-input').value = state.bioSearch;
+
+        // VIEW 3: MAPA MATEMATYKI
+        renderSubjectMap({
+          groups: MATH_GROUPS,
+          mapObj: state.mathMap,
+          filter: state.mathFilter,
+          search: state.mathSearch,
+          gridId: 'math-classes-grid',
+          summaryId: 'math-map-summary',
+          pctId: 'math-map-pct',
+          barWrapId: 'math-map-bar-wrap',
+          barId: 'math-map-bar',
+          dataAttr: 'data-math',
+          filterAttr: 'data-math-filter'
+        });
+        document.getElementById('math-search-input').value = state.mathSearch;
+
+        // VIEW 4: SPORT, PDF-Y & TYDZIEŃ
+        let sportDone = 0;
+        document.getElementById('sport-grid-container').innerHTML = SPORT_META.map(s => {
+          const arr = state.sportLogs[s.id] || Array(s.target).fill(false);
+          const cnt = arr.filter(Boolean).length;
+          sportDone += cnt;
+          return `
+            <div class="sport-box">
+              <div class="row between">
+                <strong style="font-size:0.83rem;">${esc(s.label)}</strong>
+                <span class="tabular card-meta">${cnt}/${s.target}</span>
+              </div>
+              <div class="sport-slots">
+                ${arr.map((on, idx) => `<button class="sport-slot-btn ${on ? 'done' : ''}" data-sport="${s.id}:${idx}">${on ? '✓ ' : ''}${s.slotLabel}${s.target > 1 ? ' ' + (idx + 1) : ''}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('sport-total-badge').textContent = `${sportDone} / 6`;
+
+        const pdfDone = PDF_BACKLOG_META.filter(p => state.pdfBacklog[p.id]).length;
+        document.getElementById('pdf-summary-label').textContent = `${pdfDone} / 4 domknięte`;
+        document.getElementById('pdf-chips-container').innerHTML = PDF_BACKLOG_META.map(p => `
+          <button class="pdf-chip ${state.pdfBacklog[p.id] ? 'done' : ''}" data-pdf="${p.id}">
+            ${state.pdfBacklog[p.id] ? '✓ ' : '○ '}${esc(p.label)}
+          </button>
+        `).join('');
+
+        document.getElementById('planner-grid').innerHTML = WEEKDAYS.map(d => {
+          const list = state.weekTasks[d.id] || [];
+          const isToday = d.id === realTodayObj.id;
+          return `
+            <article class="day-col ${isToday ? 'is-today' : ''}">
+              <div class="day-header">
+                <span style="font-weight:800;color:${d.color};font-size:0.85rem;">${d.short}</span>
+                ${isToday ? '<span class="tag tag-ANG">DZIŚ</span>' : `<span class="card-meta" style="font-size:0.7rem;">${d.label}</span>`}
+              </div>
+              ${d.fixed.map(f => `<div class="fixed-event"><span>${esc(f.text)}</span><span class="tag tag-${f.cat}">${esc(f.time)}</span></div>`).join('')}
+              <div class="stack" style="gap:7px;">
+                ${list.map(t => `
+                  <div class="task-item ${t.done ? 'done' : ''}" data-day="${d.id}" data-tid="${t.id}">
+                    <div class="row" style="align-items:flex-start;flex-wrap:nowrap;">
+                      <button class="check-box ${t.done ? 'checked' : ''}" data-tact="toggle">${t.done ? '✓' : ''}</button>
+                      <div class="task-text">${esc(t.text)}</div>
+                    </div>
+                    <div class="row between">
+                      <span class="tag tag-${t.cat}">${t.cat} • ${t.mins}m</span>
+                      <div class="row" style="gap:4px;">
+                        <button class="task-btn play" data-tact="play" title="Uruchom stoper">▶</button>
+                        <button class="task-btn" data-tact="del" title="Usuń zadanie">×</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="add-task-trigger" data-add-day="${d.id}">+ Dodaj zadanie</button>
+            </article>
+          `;
+        }).join('');
+
+        // Bottom Dock
+        document.getElementById('exec-preset-grid').innerHTML = PRESETS.map((p, idx) =>
+          `<button class="btn-secondary" data-preset="${idx}">${esc(p.label)}</button>`
+        ).join('');
+        const zCount = state.zdarteSlots.filter(Boolean).length;
+        document.getElementById('zdarte-slots-grid').innerHTML = state.zdarteSlots.map((on, i) =>
+          `<button class="zdarte-slot ${on ? 'checked' : ''}" data-z="${i}">${on ? '✓' : ''} Zad ${i + 1}</button>`
+        ).join('');
+        document.getElementById('zdarte-status-text').textContent = zCount === 5
+          ? 'Seria 5/5 domknięta! Czas na 10 min klucza CKE i 1 wpis w Zeszycie błędów.'
+          : `Rozwiąż 5 zadań bez zaglądania do klucza (${zCount}/5) → auto-stoper 10 min CKE.`;
+
+        renderTimerOnly();
+      }
+
+      function renderSubjectMap({ groups, mapObj, filter, search, gridId, summaryId, pctId, barWrapId, barId, dataAttr, filterAttr }) {
+        document.querySelectorAll(`[${filterAttr}]`).forEach(b => b.classList.toggle('active', b.getAttribute(filterAttr) === filter));
+        let totalTopics = 0, closedTopics = 0, startedTopics = 0, totalChecks = 0, doneChecks = 0;
+
+        groups.forEach(g => g.topics.forEach(t => {
+          totalTopics++;
+          const st = mapObj[t.id] || {};
+          const c = (st.theory ? 1 : 0) + (st.review ? 1 : 0) + (st.cke ? 1 : 0);
+          totalChecks += 3;
+          doneChecks += c;
+          if (c === 3) closedTopics++;
+          else if (c > 0) startedTopics++;
+        }));
+
+        const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+        document.getElementById(summaryId).textContent = `Domknięte pod CKE: ${closedTopics} • W trakcie/ruszane: ${startedTopics} • Łącznie tematów: ${totalTopics}`;
+        document.getElementById(pctId).textContent = state.shieldMode ? '🛡 Tarcza włączona' : `${pct}% (${doneChecks}/${totalChecks})`;
+        document.getElementById(barWrapId).style.display = state.shieldMode ? 'none' : 'block';
+        document.getElementById(barId).style.width = `${pct}%`;
+
+        const q = search.trim().toLowerCase();
+        document.getElementById(gridId).innerHTML = groups.map(g => {
+          const visible = g.topics.filter(t => {
+            const st = mapObj[t.id] || {};
+            const isDone = st.theory && st.review && st.cke;
+            if (filter === 'todo' && isDone) return false;
+            if (filter === 'done' && !isDone) return false;
+            if (q && !(`${t.name} ${t.sub || ''}`.toLowerCase().includes(q))) return false;
+            return true;
+          });
+          if (!visible.length) return '';
+          return `
+            <article class="card">
+              <div class="card-header" style="margin-bottom:10px;">
+                <h3 class="card-title" style="font-size:0.88rem;">${esc(g.name)}</h3>
+                <span class="card-meta tabular">${visible.length} tem.</span>
+              </div>
+              <div class="topic-list">
+                ${visible.map(t => {
+                  const st = mapObj[t.id] || {};
+                  const badge = getTopicStatus(st);
+                  return `
+                    <div class="topic-row">
+                      <div>
+                        <div class="topic-name">${esc(t.name)}</div>
+                        ${t.sub ? `<div class="topic-sub">${esc(t.sub)}</div>` : ''}
+                        <span class="status-badge ${badge.cls}">${badge.label}</span>
+                      </div>
+                      <div class="stage-pills">
+                        ${['theory', 'review', 'cke'].map(k => `
+                          <button class="stage-btn ${st[k] ? 'on-' + k : ''}" ${dataAttr}="${t.id}:${k}">${STAGE_LABELS[k]}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </article>
+          `;
+        }).join('') || `<div class="card card-meta">Brak tematów pasujących do filtra.</div>`;
+      }
+
+      // Event Delegation
+      document.addEventListener('click', e => {
+        const nav = e.target.closest('.nav-tab');
+        if (nav) { state.activeTab = nav.dataset.tab; save(); return renderAll(); }
+
+        const energyBtn = e.target.closest('[data-energy]');
+        if (energyBtn) { state.selectedEnergy = energyBtn.dataset.energy; save(); return renderAll(); }
+
+        const trapBtn = e.target.closest('[data-trap]');
+        if (trapBtn) {
+          state.selectedTrapTag = state.selectedTrapTag === trapBtn.dataset.trap ? '' : trapBtn.dataset.trap;
+          save();
+          return renderAll();
+        }
+
+        const repBtn = e.target.closest('[data-err-rep]');
+        if (repBtn) {
+          const item = state.errorNotebook.find(x => x.id === repBtn.dataset.errRep);
+          if (item) { item.reps = (item.reps || 0) + 1; save(); renderAll(); toast('Powtórka błędu zapisana (+1)'); }
+          return;
+        }
+
+        const delErrBtn = e.target.closest('[data-err-del]');
+        if (delErrBtn) {
+          state.errorNotebook = state.errorNotebook.filter(x => x.id !== delErrBtn.dataset.errDel);
+          save();
+          return renderAll();
+        }
+
+        const tDone = e.target.closest('[data-tdone]');
+        if (tDone) {
+          const i = Number(tDone.dataset.tdone);
+          state.tutorQuestions[i].done = !state.tutorQuestions[i].done;
+          save();
+          return renderAll();
+        }
+
+        const bioBtn = e.target.closest('[data-bio]');
+        if (bioBtn) {
+          const [id, k] = bioBtn.dataset.bio.split(':');
+          state.bioMap[id][k] = !state.bioMap[id][k];
+          save();
+          return renderAll();
+        }
+
+        const mathBtn = e.target.closest('[data-math]');
+        if (mathBtn) {
+          const [id, k] = mathBtn.dataset.math.split(':');
+          state.mathMap[id][k] = !state.mathMap[id][k];
+          save();
+          return renderAll();
+        }
+
+        const bioF = e.target.closest('[data-bio-filter]');
+        if (bioF) { state.bioFilter = bioF.dataset.bioFilter; save(); return renderAll(); }
+
+        const mathF = e.target.closest('[data-math-filter]');
+        if (mathF) { state.mathFilter = mathF.dataset.mathFilter; save(); return renderAll(); }
+
+        const sportBtn = e.target.closest('[data-sport]');
+        if (sportBtn) {
+          const [id, idx] = sportBtn.dataset.sport.split(':');
+          state.sportLogs[id][Number(idx)] = !state.sportLogs[id][Number(idx)];
+          save();
+          return renderAll();
+        }
+
+        const pdfBtn = e.target.closest('[data-pdf]');
+        if (pdfBtn) {
+          state.pdfBacklog[pdfBtn.dataset.pdf] = !state.pdfBacklog[pdfBtn.dataset.pdf];
+          save();
+          return renderAll();
+        }
+
+        const addDayBtn = e.target.closest('[data-add-day]');
+        if (addDayBtn) {
+          const text = prompt('Treść zadania (np. Genetyka: krzyżówki 5 zadań):');
+          if (!text || !text.trim()) return;
+          const catRaw = (prompt('Kategoria (BIO, MAT, SPORT, RESET):', 'BIO') || 'BIO').toUpperCase().trim();
+          const cat = ['BIO', 'MAT', 'POL', 'ANG', 'SPORT', 'RESET'].includes(catRaw) ? catRaw : 'BIO';
+          const mins = Math.max(5, parseInt(prompt('Czas w minutach:', '30') || '30', 10) || 30);
+          state.weekTasks[addDayBtn.dataset.addDay].push({ id: uid('t'), text: text.trim(), cat, mins, done: false });
+          save();
+          return renderAll();
+        }
+
+        const tAct = e.target.closest('[data-tact]');
+        if (tAct) {
+          const card = tAct.closest('.task-item');
+          const dayId = card.dataset.day;
+          const list = state.weekTasks[dayId];
+          const idx = list.findIndex(x => x.id === card.dataset.tid);
+          if (idx === -1) return;
+          if (tAct.dataset.tact === 'toggle') { list[idx].done = !list[idx].done; save(); return renderAll(); }
+          if (tAct.dataset.tact === 'del') { list.splice(idx, 1); save(); return renderAll(); }
+          if (tAct.dataset.tact === 'play') {
+            startTimer(list[idx].mins || 25, list[idx].text, `Zadanie • ${list[idx].cat}`, { dayId, tid: list[idx].id });
+            toast(`Start stopera: ${list[idx].mins || 25} min`);
+            return;
+          }
+        }
+
+        const presetBtn = e.target.closest('[data-preset]');
+        if (presetBtn) {
+          const p = PRESETS[Number(presetBtn.dataset.preset)];
+          stopTimerInterval();
+          timer.total = p.mins * 60;
+          timer.sec = timer.total;
+          timer.label = p.label;
+          timer.mode = p.mode;
+          timer.taskRef = null;
+          renderTimerOnly();
+          toast(`Ustawiono stoper: ${p.label}`);
+          return;
+        }
+
+        const zBtn = e.target.closest('[data-z]');
+        if (zBtn) {
+          const i = Number(zBtn.dataset.z);
+          state.zdarteSlots[i] = !state.zdarteSlots[i];
+          save();
+          if (state.zdarteSlots.every(Boolean)) {
+            startTimer(10, 'Analiza klucza CKE po serii 5 zadań', 'Zdarte Płyty • Klucz CKE');
+            toast('5/5 zadań! Odpalam 10 min na klucz CKE i Zeszyt błędów.');
+          }
+          return renderAll();
+        }
       });
 
-      document.getElementById('exec-btn-toggle').addEventListener('click', () => {
-        if (timer.running) { clearInterval(timer.id); timer.running = false; }
-        else { timer.running = true; timer.id = setInterval(()=>{ if(--timer.sec<=0){clearInterval(timer.id);timer.running=false;chime();document.getElementById('exec-alert-banner').classList.add('visible');} renderAll(); },1000); }
+      // Live input listeners
+      document.addEventListener('input', e => {
+        const tInput = e.target.closest('[data-tidx]');
+        if (tInput) {
+          state.tutorQuestions[Number(tInput.dataset.tidx)].text = tInput.value;
+          save();
+        }
+      });
+
+      document.getElementById('today-day-select').addEventListener('change', e => {
+        state.selectedDayId = e.target.value;
+        save();
         renderAll();
       });
-      document.getElementById('exec-btn-reset').addEventListener('click', () => { clearInterval(timer.id); timer.running=false; timer.sec=timer.total; renderAll(); });
-      document.getElementById('exec-btn-expand').addEventListener('click', () => { timer.open=!timer.open; renderAll(); });
+
+      document.getElementById('btn-shield-toggle').addEventListener('click', () => {
+        state.shieldMode = !state.shieldMode;
+        save();
+        renderAll();
+      });
+
+      document.getElementById('btn-clear-tutor-done').addEventListener('click', () => {
+        state.tutorQuestions = state.tutorQuestions.map(q => q.done ? { text: '', done: false } : q);
+        save();
+        renderAll();
+        toast('Wyczyszczono omówione pytania');
+      });
+
+      document.getElementById('err-subject-select').addEventListener('change', populateErrorTopics);
+      document.getElementById('error-filter-subject').addEventListener('change', e => { state.errFilterSubj = e.target.value; save(); renderAll(); });
+      document.getElementById('error-filter-tag').addEventListener('change', e => { state.errFilterTag = e.target.value; save(); renderAll(); });
+      document.getElementById('error-search-input').addEventListener('input', e => { state.errSearch = e.target.value; save(); renderAll(); });
+      document.getElementById('bio-search-input').addEventListener('input', e => { state.bioSearch = e.target.value; save(); renderAll(); });
+      document.getElementById('math-search-input').addEventListener('input', e => { state.mathSearch = e.target.value; save(); renderAll(); });
+
+      document.getElementById('error-notebook-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const mistake = document.getElementById('err-mistake-input').value.trim();
+        const cke = document.getElementById('err-cke-input').value.trim();
+        if (!mistake || !cke) return;
+        state.errorNotebook.unshift({
+          id: uid('e'),
+          subject: document.getElementById('err-subject-select').value,
+          topic: document.getElementById('err-topic-select').value,
+          mistake,
+          cke,
+          tag: state.selectedTrapTag,
+          reps: 0,
+          date: dateKey()
+        });
+        document.getElementById('err-mistake-input').value = '';
+        document.getElementById('err-cke-input').value = '';
+        state.selectedTrapTag = '';
+        save();
+        renderAll();
+        toast('Zapisano pułapkę w Zeszycie błędów CKE');
+      });
+
+      document.getElementById('btn-reset-sport').addEventListener('click', () => {
+        state.sportLogs = { swim: [false], run_long: [false, false], sprint: [false], gym: [false, false] };
+        save();
+        renderAll();
+        toast('Licznik sportu wyzerowany na nowy tydzień');
+      });
+
+      document.getElementById('btn-reset-week-checks').addEventListener('click', () => {
+        WEEKDAYS.forEach(d => { (state.weekTasks[d.id] || []).forEach(t => { t.done = false; }); });
+        save();
+        renderAll();
+        toast('Zadania tygodniowe odznaczone na nowy tydzień');
+      });
+
+      // Timer controls
+      document.getElementById('exec-btn-toggle').addEventListener('click', () => {
+        if (timer.running) { stopTimerInterval(); renderTimerOnly(); }
+        else { if (timer.sec <= 0) timer.sec = timer.total; resumeTimer(); }
+      });
+      document.getElementById('exec-btn-reset').addEventListener('click', () => {
+        stopTimerInterval();
+        timer.sec = timer.total;
+        document.getElementById('exec-alert-banner').classList.remove('visible');
+        renderTimerOnly();
+      });
+      document.getElementById('exec-btn-expand').addEventListener('click', () => { timer.open = !timer.open; renderTimerOnly(); });
       document.getElementById('exec-btn-sound-test').addEventListener('click', chime);
-      document.getElementById('exec-alert-dismiss').addEventListener('click', () => document.getElementById('exec-alert-banner').classList.remove('visible'));
-      document.getElementById('error-notebook-form').addEventListener('submit', e => { e.preventDefault(); state.errorNotebook.unshift({ id: uid('e'), topic: document.getElementById('err-topic-select').value, mistake: document.getElementById('err-mistake-input').value, cke: document.getElementById('err-cke-input').value, date: dateKey() }); document.getElementById('err-mistake-input').value=''; document.getElementById('err-cke-input').value=''; save(); renderAll(); });
-      document.getElementById('habit-add-form').addEventListener('submit', e => { e.preventDefault(); const n=document.getElementById('new-habit-name'); state.habits.push({ id: uid('h'), name: n.value.trim(), type: document.getElementById('new-habit-type').value }); n.value=''; save(); renderAll(); });
-      document.getElementById('btn-export-json').addEventListener('click', () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download='quiet-progress.json'; a.click(); });
+      document.getElementById('exec-alert-dismiss').addEventListener('click', () => {
+        document.getElementById('exec-alert-banner').classList.remove('visible');
+        timer.taskRef = null;
+      });
+      document.getElementById('exec-alert-mark-done').addEventListener('click', () => {
+        if (timer.taskRef) {
+          const list = state.weekTasks[timer.taskRef.dayId] || [];
+          const found = list.find(x => x.id === timer.taskRef.tid);
+          if (found) { found.done = true; save(); renderAll(); toast('Zadanie odhaczone!'); }
+        }
+        document.getElementById('exec-alert-banner').classList.remove('visible');
+        timer.taskRef = null;
+      });
+      document.getElementById('zdarte-btn-reset').addEventListener('click', () => {
+        state.zdarteSlots = [false, false, false, false, false];
+        save();
+        renderAll();
+        toast('Nowa seria Zdartych Płyt (0/5)');
+      });
+
+      // Export / Import JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `quiet-progress-v4-${dateKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Pobrano kopię zapasową JSON');
+      });
+
       document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('import-file-input').click());
-      document.getElementById('import-file-input').addEventListener('change', async e => { const f=e.target.files[0]; if(!f)return; state={...createDefault(),...JSON.parse(await f.text())}; save(); renderAll(); });
+      document.getElementById('import-file-input').addEventListener('change', async e => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          state = normalizeState(parsed);
+          save();
+          renderAll();
+          toast('Zaimportowano dane z pliku JSON!');
+        } catch {
+          toast('Błąd: nieprawidłowy plik JSON');
+        }
+      });
+
+      // Quick Transfer (Base64 UTF-8 safe)
+      const encodeState = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+      const decodeState = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
+
+      document.getElementById('btn-sync-modal').addEventListener('click', () => {
+        document.getElementById('sync-copy-status').textContent = '';
+        document.getElementById('sync-code-input').value = '';
+        document.getElementById('sync-modal').classList.add('open');
+      });
+      document.getElementById('sync-modal-close').addEventListener('click', () => document.getElementById('sync-modal').classList.remove('open'));
+      document.getElementById('btn-copy-sync-code').addEventListener('click', async () => {
+        try {
+          const code = encodeState(state);
+          await navigator.clipboard.writeText(code);
+          document.getElementById('sync-copy-status').textContent = '✓ Skopiowano do schowka!';
+        } catch {
+          document.getElementById('sync-code-input').value = encodeState(state);
+          document.getElementById('sync-copy-status').textContent = 'Skopiuj kod z pola poniżej.';
+        }
+      });
+      document.getElementById('btn-apply-sync-code').addEventListener('click', () => {
+        const raw = document.getElementById('sync-code-input').value.trim();
+        if (!raw) return toast('Wklej najpierw kod stanu');
+        try {
+          const parsed = raw.startsWith('{') ? JSON.parse(raw) : decodeState(raw);
+          state = normalizeState(parsed);
+          save();
+          renderAll();
+          document.getElementById('sync-modal').classList.remove('open');
+          toast('Zsynchronizowano stan z drugiego urządzenia!');
+        } catch {
+          toast('Nieprawidłowy kod stanu — sprawdź, czy skopiowałeś całość.');
+        }
+      });
+
+      // Reset modal + Escape support
       document.getElementById('btn-reset-data').addEventListener('click', () => document.getElementById('confirm-modal').classList.add('open'));
       document.getElementById('modal-cancel-btn').addEventListener('click', () => document.getElementById('confirm-modal').classList.remove('open'));
-      document.getElementById('modal-confirm-btn').addEventListener('click', () => { clearInterval(timer.id); localStorage.removeItem(STORAGE_KEY); state=createDefault(); document.getElementById('confirm-modal').classList.remove('open'); renderAll(); });
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        stopTimerInterval();
+        localStorage.removeItem(STORAGE_KEY);
+        state = createDefaultState();
+        save();
+        document.getElementById('confirm-modal').classList.remove('open');
+        renderAll();
+        toast('Dane zostały wyzerowane');
+      });
 
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.getElementById('confirm-modal').classList.remove('open');
+          document.getElementById('sync-modal').classList.remove('open');
+        }
+      });
+
+      // Init
+      populateErrorTopics();
       renderAll();
     })();
   </script>
